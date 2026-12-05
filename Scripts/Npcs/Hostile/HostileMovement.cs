@@ -9,10 +9,15 @@ public partial class HostileMovement : CharacterBody3D
     [Export] public Node3D Target;
 
     private bool _hasTarget;
+    private float _stuckTime;
+
+    public enum MoveResult { Idle, Moving, Arrived, Stuck }
+    public MoveResult Result { get; private set; } = MoveResult.Idle;
+    public bool HasTarget => _hasTarget;
 
     public override void _Ready()
     {
-    _repathTimer.Timeout += OnRepathTimeout;
+        _repathTimer.Timeout += OnRepathTimeout;
     }
 
     private void OnRepathTimeout()
@@ -25,15 +30,35 @@ public partial class HostileMovement : CharacterBody3D
     {
         _navigationAgent.TargetPosition = position;
         _hasTarget = true;
+        Result = MoveResult.Moving;
+        _stuckTime = 0f;
+    }
+
+    public void FaceToward(Vector3 position, float dt)
+    {
+        Vector3 dir = position - GlobalPosition;
+        dir.Y = 0;
+        if (dir.LengthSquared() < 0.001f) return;
+
+        float yaw = Mathf.LerpAngle(Rotation.Y, Mathf.Atan2(dir.X, dir.Z), TurnSpeed * dt);
+        Rotation = new Vector3(Rotation.X, yaw, Rotation.Z);
+    }
+
+    public void Stop()
+    {
+        _hasTarget = false;
+        Result = MoveResult.Idle;
     }
 
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;
         Vector3 velocity = Velocity;
+        bool moving = false;
 
         if (_hasTarget && !_navigationAgent.IsNavigationFinished())
         {
+            moving = true;
             Vector3 dir = _navigationAgent.GetNextPathPosition() - GlobalPosition;
             dir.Y = 0;
             dir = dir.Normalized();
@@ -43,13 +68,14 @@ public partial class HostileMovement : CharacterBody3D
 
             if (dir != Vector3.Zero)
             {
-                float targetYaw = Mathf.Atan2(dir.X, dir.Z); // assumes the model faces +Z
+                float targetYaw = Mathf.Atan2(dir.X, dir.Z);
                 float yaw = Mathf.LerpAngle(Rotation.Y, targetYaw, TurnSpeed * dt);
                 Rotation = new Vector3(Rotation.X, yaw, Rotation.Z);
             }
         }
         else
         {
+            if (_hasTarget) Result = MoveResult.Arrived;
             _hasTarget = false;
             velocity.X = 0;
             velocity.Z = 0;
@@ -60,5 +86,17 @@ public partial class HostileMovement : CharacterBody3D
 
         Velocity = velocity;
         MoveAndSlide();
+
+        if (moving)
+        {
+            float actual = new Vector2(Velocity.X, Velocity.Z).Length();
+            _stuckTime = actual < Speed * 0.2f ? _stuckTime + dt : 0f;
+
+            if (_stuckTime > 0.6f)
+            {
+                _hasTarget = false;
+                Result = MoveResult.Stuck;
+            }
+        }
     }
 }

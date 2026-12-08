@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://d2dets3qqjtba"]
+
+[ext_resource type="Texture2D" uid="uid://bp6d7ta2k8jvx" path="res://addons/UI addons/Complete_UI_Book_Styles_Pack_Free_v1.0/01_TravelBookLite/Sprites/UI_TravelBook_BookCover01a.png" id="1_u61y6"]
+[ext_resource type="Script" uid="uid://vj8pye4bsiax" path="res://Scripts/ApiKeySettings.cs" id="1_w42o8"]
+[ext_resource type="FontFile" uid="uid://d4drnk6af7833" path="res://fonts/alagard.ttf" id="2_w42o8"]
+[ext_resource type="FontFile" uid="uid://cidrwvvpb4g0j" path="res://fonts/MyDearestBit.ttf" id="3_u61y6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jlws2"]
+texture = ExtResource("1_u61y6")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlws2"]
+content_margin_left = 511.0
+content_margin_top = 16.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hwkgi"]
+content_margin_left = 21.0
+content_margin_top = 30.0
+content_margin_right = 622.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w42o8"]
+
+[sub_resource type="Curve" id="Curve_w42o8"]
+_data = [Vector2(0, 0.238792), 0.0, 0.0, 0, 0, Vector2(0.504785, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.238792), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_mlmdy"]
+offsets = PackedFloat32Array(0, 0.165789, 0.539474, 0.857895, 1)
+colors = PackedColorArray(0.7176471, 0.35686275, 0.37254903, 1, 0.30144796, 0.12201231, 0.13168618, 1, 0, 0, 0, 1, 0.32672027, 0.13477477, 0.14509085, 1, 0.7176471, 0.35686275, 0.37254903, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ju0hj"]
+content_margin_top = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwrrt"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(1, 0.6392157, 0.3019608, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u61y6"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.80052334, 0.4519456, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w42o8"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(1, 0.6392157, 0.3019608, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bcpqx"]
+content_margin_left = 20.0
+content_margin_top = 40.0
+
+[sub_resource type="Animation" id="Animation_w42o8"]
+resource_name = "Close"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 1080)]
+}
+
+[sub_resource type="Animation" id="Animation_mlmdy"]
+resource_name = "Open"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 1080), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hwkgi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1080)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_acwkf"]
+_data = {
+&"Close": SubResource("Animation_w42o8"),
+&"Open": SubResource("Animation_mlmdy"),
+&"RESET": SubResource("Animation_hwkgi")
+}
+
+[node name="ApiKeySettings" type="Control" unique_id=1160796909 node_paths=PackedStringArray("_keyInput", "_status")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1080.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_w42o8")
+_keyInput = NodePath("MarginContainer/VBoxContainer/HBoxContainer/KeyInput")
+_status = NodePath("MarginContainer/VBoxContainer/StatusLabel")
+errorColor = Color(0.52156866, 0, 0, 1)
+neutralColor = Color(0.1764706, 0.24313726, 0.3137255, 1)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1496751103]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="PanelContainer" unique_id=1370765742]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_jlws2")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1292965599]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2123229891]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1105161439]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.1764706, 0.24313726, 0.3137255, 1)
+theme_override_fonts/font = ExtResource("2_w42o8")
+theme_override_font_sizes/font_size = 50
+text = "Set your Anthropic API Key"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=597313537]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=815201523]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1764706, 0.24313726, 0.3137255, 1)
+theme_override_fonts/font = ExtResource("3_u61y6")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jlws2")
+text = "Key:"
+
+[node name="KeyInput" type="LineEdit" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=417666754]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.52156866, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.64705884, 0.5254902, 0.6431373, 1)
+theme_override_colors/caret_color = Color(0.52156866, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_u61y6")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hwkgi")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_w42o8")
+placeholder_text = "sk-ant..."
+caret_blink = true
+secret = true
+secret_character = "x"
+
+[node name="Line2D" type="Line2D" parent="MarginContainer/VBoxContainer/HBoxContainer/KeyInput" unique_id=403005867]
+position = Vector2(-69, 60)
+scale = Vector2(1.1377953, 0.490196)
+points = PackedVector2Array(56, 9, 245.527, 9, 405, 9, 534, 9)
+width = 15.0
+width_curve = SubResource("Curve_w42o8")
+gradient = SubResource("Gradient_mlmdy")
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="DisclaimerContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=557052417]
+layout_mode = 2
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/DisclaimerContainer" unique_id=638673588]
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 9
+theme_override_fonts/normal_font = ExtResource("3_u61y6")
+theme_override_font_sizes/normal_font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ju0hj")
+bbcode_enabled = true
+text = "The game requires an API key to function for scenario generation as one of it's key componnents. The current version only supports anthropic.
+
+[font_size=27][color=#ffd166]Your API key stays yours[/color][/font_size]
+
+Your key is [color=#7fd99a]stored encrypted on this computer only[/color].
+It is sent [color=#7fd99a]only to api.anthropic.com[/color] to generate scenarios, and never to the developer or anyone else.
+
+[color=#ffd166]Keep your risk small[/color]
+  - Create a [color=#7fd99a]separate key[/color] just for this game
+  - Set a [color=#7fd99a]spend limit[/color] on it in the [url=https://console.anthropic.com/settings/keys][color=#6cb2ff]Anthropic Console[/color][/url]
+  -Revoke it there at any time
+
+[color=#aaaaaa]The encryption stops casual snooping, but anyone with full access to your computer could still extract the key. That's why a limited key is recommended.[/color]"
+fit_content = true
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=735600634]
+layout_mode = 2
+theme_override_constants/separation = 300
+alignment = 1
+
+[node name="Save" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer" unique_id=187007052]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_w42o8")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_jwrrt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u61y6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w42o8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jwrrt")
+text = "Save"
+
+[node name="Test" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer" unique_id=665247767]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_w42o8")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_jwrrt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u61y6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w42o8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jwrrt")
+text = "Test"
+
+[node name="Clear" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer" unique_id=1647733352]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_w42o8")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_jwrrt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u61y6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w42o8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jwrrt")
+text = "Clear"
+
+[node name="Close" type="Button" parent="MarginContainer/VBoxContainer/ButtonsContainer" unique_id=1072105502]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_w42o8")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_jwrrt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_u61y6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_w42o8")
+theme_override_styles/focus = SubResource("StyleBoxFlat_jwrrt")
+text = "Close"
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=513337603]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_u61y6")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bcpqx")
+text = "Key Removed"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=4423017]
+libraries/ = SubResource("AnimationLibrary_acwkf")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/Save" to="." method="OnSavePressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/Test" to="." method="OnTestPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/Clear" to="." method="OnClearPressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/Close" to="." method="OnClosePressed"]

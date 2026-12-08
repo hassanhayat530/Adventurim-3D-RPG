@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://eftvtlhj61hb" path="res://sounds/sfx/interface/interface1.wav" id="6_fh7cp"]
 [ext_resource type="AudioStream" uid="uid://disaietroy3in" path="res://sounds/sfx/interface/interface6.wav" id="7_8e205"]
 [ext_resource type="PackedScene" uid="uid://bcckj8xpuaoxk" path="res://Scenes/SceneTransition.tscn" id="8_7467j"]
+[ext_resource type="PackedScene" uid="uid://d2dets3qqjtba" path="res://Scenes/ui/ApiKeySettings.tscn" id="9_cmrfp"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ce3w2"]
 texture = ExtResource("2_koqhg")
@@ -177,6 +178,9 @@ stream = ExtResource("7_8e205")
 
 [node name="SceneTransition" parent="." unique_id=1470592200 instance=ExtResource("8_7467j")]
 visible = false
+
+[node name="ApiKeySettings" parent="." unique_id=1160796909 instance=ExtResource("9_cmrfp")]
+layout_mode = 1
 
 [connection signal="mouse_entered" from="VBoxContainer/Button" to="HoverPLayer" method="play"]
 [connection signal="pressed" from="VBoxContainer/Button" to="." method="OnStartPressed"]

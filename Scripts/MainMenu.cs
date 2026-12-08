@@ -2,32 +2,29 @@ using Godot;
 
 public partial class MainMenu : Control
 {
-    private SceneTransitionBasic sceneTransition;
-    // Called when the node enters the scene tree for the first time.
+    private SceneTransitionBasic _sceneTransition;
+    private ApiKeySettings _apiKeySettings;
+
     public override void _Ready()
     {
-        sceneTransition = GetNode<SceneTransitionBasic>("SceneTransition");
-    }
-
-    // Called every frame. 'delta' is the elapsed time since the previous frame.
-    public override void _Process(double delta)
-    {
+        _sceneTransition = GetNode<SceneTransitionBasic>("SceneTransition");
+        _apiKeySettings = GetNode<ApiKeySettings>("ApiKeySettings");
     }
 
     private async void OnStartPressed()
     {
-        sceneTransition.changeScene("res://Scenes/CharacterCreation.tscn");
+        _sceneTransition.changeScene("res://Scenes/CharacterCreation.tscn");
     }
 
     private void OnContinuePressed()
     {
         GlobalScript.Instance.LoadGame();
-        sceneTransition.changeScene("res://Scenes/townDay.tscn");
+        _sceneTransition.changeScene("res://Scenes/townDay.tscn");
     }
 
     private void OnSettingsPressed()
     {
-        GD.Print("Settings pressed");
+        _apiKeySettings.Open();
     }
 
     private void OnExitPressed()

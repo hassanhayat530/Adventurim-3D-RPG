@@ -46,7 +46,7 @@ public partial class LLMService : Node
     {
         // --------------------------------------- Sending Request ---------------------------------------
         GD.Print("RequestScenario() called");
-        string apiKey = System.Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY");
+        string apiKey = GetApiKey();
         if (string.IsNullOrEmpty(apiKey))
             throw new System.Exception("ANTHROPIC_API_KEY not set!");
 
@@ -187,6 +187,11 @@ public partial class LLMService : Node
         parent.AddChild(instance);
     }
 
+    private string GetApiKey()
+    {
+        return ApiKeyStore.Load();
+    }
+
     public ScenarioData GetFallbackScenario()
     {
         return new ScenarioData
@@ -201,7 +206,7 @@ public partial class LLMService : Node
 
     public async System.Threading.Tasks.Task<ScenarioResolution> RequestResolution(ScenarioData originalScenario, string chosenChoiceId)
     {
-        string apiKey = System.Environment.GetEnvironmentVariable("ANTHROPIC_API_KEY");
+        string apiKey = GetApiKey();
         if (string.IsNullOrEmpty(apiKey))
             throw new System.Exception("ANTHROPIC_API_KEY not set!");
 

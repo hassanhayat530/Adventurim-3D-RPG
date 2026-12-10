@@ -1,7 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://dvx3o81np4p64"]
+[gd_scene format=3 uid="uid://dvx3o81np4p64"]
 
-[ext_resource type="Script" uid="uid://c0erxsb5yr3au" path="res://Inventory/InventoryInstance.cs" id="1_pqn7c"]
-[ext_resource type="PackedScene" uid="uid://0v6m5fm0cbv1" path="res://Scenes/InvUISlot.tscn" id="3_6e36m"]
+[ext_resource type="Script" uid="uid://c0erxsb5yr3au" path="res://Scripts/Inventory/InventoryInstance.cs" id="1_pqn7c"]
+[ext_resource type="PackedScene" uid="uid://0v6m5fm0cbv1" path="res://Scenes/invUISlot.tscn" id="3_6e36m"]
 [ext_resource type="Texture2D" uid="uid://dthdtktp7epfc" path="res://addons/UI addons/Humble Gift v1.0 - Paper UI/SpriteSheet/Paper UI SpriteSheet.png" id="3_tn3ef"]
 [ext_resource type="Script" uid="uid://davfn0nxvvudm" path="res://Scenes/InventoryProperties.cs" id="4_6e36m"]
 [ext_resource type="FontFile" uid="uid://c7emfww7qsd0w" path="res://fonts/antiquity-print.ttf" id="6_6it8k"]

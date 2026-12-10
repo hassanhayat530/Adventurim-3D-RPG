@@ -14,8 +14,8 @@ public partial class Town : Node3D
 		player.Position = globalScript.PlayerTownPosition;
 		player.Rotation = globalScript.PlayerTownRotation;
 
-		globalScript.PlayerSellingRatio = (float)(0.5 + (globalScript.attributes["Charisma"] / 100f));
-		globalScript.PlayerBuyingRatio = (float)(1.5f - (globalScript.attributes["Charisma"] / 100f));
+		globalScript.PlayerSellingRatio = (float)(0.5 + (globalScript.Stats.Charisma / 100f));
+		globalScript.PlayerBuyingRatio = (float)(1.5f - (globalScript.Stats.Charisma / 100f));
 
 		globalScript.DayChanged = false;
 

@@ -4,66 +4,53 @@ using System.Collections.Generic;
 
 public partial class ClassLabel : Label
 {
-	[Export] private Label constitutionValue;
-	[Export] private Label strengthValue;
-	[Export] private Label dexterityValue;
-	[Export] private Label intelligenceValue;
-	[Export] private Label charismaValue;
-	[Export] private Label speedValue;
-	private string[] classes = ["Soldier", "Rogue", "Sorcerer"];
-	private int currClassIndex;
-	private Label classNode;
-	private string[][] attributes =
-		[
-			["25", "25", "15", "10", "10", "15"], // soldier
-			["10", "10", "25", "10", "20", "25"], // rogue
-			["15", "10", "15", "25", "15", "20"]  // sorcerer
-		];
-	private Label[] attributeLabels;
+    [Export] private Label constitutionValue;
+    [Export] private Label strengthValue;
+    [Export] private Label dexterityValue;
+    [Export] private Label intelligenceValue;
+    [Export] private Label charismaValue;
+    [Export] private Label speedValue;
 
-	public override void _Ready()
-	{
-		classNode = GetNode<Label>("Class");
-		attributeLabels = [constitutionValue, strengthValue, dexterityValue, intelligenceValue, charismaValue, speedValue];
-		currClassIndex = 0;
-		classNode.Text = classes[currClassIndex];
-		ChangeAttributes(attributes[currClassIndex]);
-	}
+    [Export] private ClassDefinition[] _classes;
 
-	private void ChangeAttributes(string[] values)
-	{
-		for (int i = 0; i < 6; ++i)
-		{
-			attributeLabels[i].Text = values[i];
-		}
-		GlobalScript.Instance.UpdateAttributes(values);
-	}
+    private int _currClassIndex;
+    private Label _classNode;
+    private Label[] _attributeLabels;
 
-	private void OnRightArrowPressed()
-	{
-		if (currClassIndex != 2)
-		{
-			currClassIndex += 1;
-			classNode.Text = classes[currClassIndex];
-			ChangeAttributes(attributes[currClassIndex]);
-			GlobalScript.Instance.PlayerClass = classes[currClassIndex];
-			
-		}
-	}
+    public override void _Ready()
+    {
+        _classNode = GetNode<Label>("Class");
+        _attributeLabels = [constitutionValue, strengthValue, dexterityValue,
+                            intelligenceValue, charismaValue, speedValue];
+        _currClassIndex = 0;
+        ApplyCurrentClass();
+    }
 
-	private void OnLeftArrowPressed()
-	{
-		if (currClassIndex != 0)
-		{
-			currClassIndex -= 1;
-			classNode.Text = classes[currClassIndex];
-			ChangeAttributes(attributes[currClassIndex]);
-			GlobalScript.Instance.PlayerClass = classes[currClassIndex];
-		}
-	}
+    private void ApplyCurrentClass()
+    {
+        ClassDefinition def = _classes[_currClassIndex];
+        _classNode.Text = def.DisplayName;
 
-	public string GetCurrentClass()
-	{
-		return classes[currClassIndex];
-	}
+        GlobalScript.Instance.Player.SetClass(def);
+
+        StatBlock s = GlobalScript.Instance.Player.Stats;
+        _attributeLabels[0].Text = s.Constitution.ToString();
+        _attributeLabels[1].Text = s.Strength.ToString();
+        _attributeLabels[2].Text = s.Dexterity.ToString();
+        _attributeLabels[3].Text = s.Intelligence.ToString();
+        _attributeLabels[4].Text = s.Charisma.ToString();
+        _attributeLabels[5].Text = s.Speed.ToString();
+    }
+
+    private void OnRightArrowPressed()
+    {
+        if (_currClassIndex < _classes.Length - 1) { _currClassIndex++; ApplyCurrentClass(); }
+    }
+
+    private void OnLeftArrowPressed()
+    {
+        if (_currClassIndex > 0) { _currClassIndex--; ApplyCurrentClass(); }
+    }
+
+    public ClassDefinition GetCurrentClass() => _classes[_currClassIndex];
 }

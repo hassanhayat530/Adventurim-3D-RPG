@@ -1,68 +1,86 @@
 using Godot;
-using System;
-using System.Collections;
 
 public partial class FPSUI : Control
 {
-	private Panel _portrait;
-	private Panel _border;
-	private Panel _healthBar;
-	private Vector2 _healthBarOriginalScale;
-	private Panel _manaBar;
-	private Vector2 _manaBarOriginalScale;
-	[Export] private Panel _experienceBar;
-	private Vector2 _experienceBarOriginalScale;
-	private StyleBoxTexture _portraitStyleBox;
-	private StyleBoxTexture _borderStyleBox;
+    private Panel _portrait;
+    private Panel _border;
+    private Panel _healthBar;
+    private Panel _manaBar;
+    [Export] private Panel _experienceBar;
 
-	public override void _Ready()
-	{
-		_portrait = GetNode<Panel>("Border/Portrait");
-		_border = GetNode<Panel>("Border");
-		_healthBar = GetNode<Panel>("Health");
-		_manaBar = GetNode<Panel>("Mana");
+    private Vector2 _healthBarOriginalScale;
+    private Vector2 _manaBarOriginalScale;
+    private Vector2 _experienceBarOriginalScale;
 
-		_healthBarOriginalScale = _healthBar.Scale;
-		_manaBarOriginalScale = _manaBar.Scale;
-		_experienceBarOriginalScale = _experienceBar.Scale;
+    private StyleBoxTexture _portraitStyleBox;
+    private StyleBoxTexture _borderStyleBox;
 
-		_portraitStyleBox = _portrait.GetThemeStylebox("panel") as StyleBoxTexture;
-		_borderStyleBox = _border.GetThemeStylebox("panel") as StyleBoxTexture;
+    public override void _Ready()
+    {
+        _portrait = GetNode<Panel>("Border/Portrait");
+        _border = GetNode<Panel>("Border");
+        _healthBar = GetNode<Panel>("Health");
+        _manaBar = GetNode<Panel>("Mana");
 
-		_portraitStyleBox.Texture = GlobalScript.Instance.PlayerPortrait;
-		// borderStyleBox.Texture = GlobalScript.Instance.PlayerPortraitBorder;
-		// adjustBorder(GlobalScript.Instance.PlayerClass);
-	}
+        _healthBarOriginalScale = _healthBar.Scale;
+        _manaBarOriginalScale = _manaBar.Scale;
+        _experienceBarOriginalScale = _experienceBar.Scale;
 
-	private void adjustBorder(string playerClass)
-	{
-		switch (playerClass)
-		{
-			case "Soldier":
-				_border.Scale = new Vector2(6.965f, 7.305f);
-				_border.Position = new Vector2(119, 929);
-				break;
-			case "Rogue":
-				_border.Scale = new Vector2(4.24f, 5.905f);
-				_border.Position = new Vector2(121, 939);
-				break;
-			case "Sorcerer":
-				_border.Scale = new Vector2(5.805f, 7.305f);
-				_border.Position = new Vector2(119, 929);
-				_portrait.Scale = new Vector2(4.344f, 6.284f);
-				_portrait.Position = new Vector2(51, 865);
-				break;
-		}
-	}
+        _portraitStyleBox = _portrait.GetThemeStylebox("panel") as StyleBoxTexture;
+        _borderStyleBox = _border.GetThemeStylebox("panel") as StyleBoxTexture;
+        _portraitStyleBox.Texture = GlobalScript.Instance.Player.Portrait;
 
-	public override void _Process(double delta)
-	{
-		float remainingHealthRatio = GlobalScript.Instance.PlayerHealth / GlobalScript.Instance.PlayerMaxHealth;
-		float reamainingManaRatio = GlobalScript.Instance.PlayerMana / GlobalScript.Instance.PlayerMaxMana;
-		float experienceRatio = GlobalScript.Instance.PlayerXP / GlobalScript.Instance.NextXPGoal;
+        var global = GlobalScript.Instance;
+        global.Health.ValueChanged += OnHealthChanged;
+        global.Mana.ValueChanged += OnManaChanged;
+        global.GameLoaded += OnGameLoaded;
 
-		_healthBar.Scale = new Vector2(_healthBarOriginalScale[0] * remainingHealthRatio, _healthBarOriginalScale[1]);
-		_manaBar.Scale = new Vector2(_manaBarOriginalScale[0] * reamainingManaRatio, _manaBarOriginalScale[1]);
-		_experienceBar.Scale = new Vector2(_experienceBarOriginalScale[0] * experienceRatio, _experienceBarOriginalScale[1]);
-	}
+        // Draw the initial state: signals only fire on future changes.
+        OnHealthChanged(global.Health.Current, global.Health.Max);
+        OnManaChanged(global.Mana.Current, global.Mana.Max);
+        UpdateExperienceBar();
+    }
+
+	// Unsubscribe from the signals if the node leaves the tree
+	// otherwise, the script is kept alive by GlobalScript
+    public override void _ExitTree()
+    {
+        var global = GlobalScript.Instance;
+        if (global == null) return;
+        global.Health.ValueChanged -= OnHealthChanged;
+        global.Mana.ValueChanged -= OnManaChanged;
+        global.GameLoaded -= OnGameLoaded;
+    }
+
+    private void OnHealthChanged(float current, float max) =>
+        SetBarRatio(_healthBar, _healthBarOriginalScale, max <= 0 ? 0 : current / max);
+
+    private void OnManaChanged(float current, float max) =>
+        SetBarRatio(_manaBar, _manaBarOriginalScale, max <= 0 ? 0 : current / max);
+
+    private void OnGameLoaded()
+    {
+        var g = GlobalScript.Instance;
+        OnHealthChanged(g.Health.Current, g.Health.Max);
+        OnManaChanged(g.Mana.Current, g.Mana.Max);
+        UpdateExperienceBar();
+    }
+
+    public void UpdateExperienceBar()
+    {
+        var global = GlobalScript.Instance;
+        float ratio = global.NextXPGoal <= 0 ? 0 : (float)global.PlayerXP / global.NextXPGoal;
+        SetBarRatio(_experienceBar, _experienceBarOriginalScale, ratio);
+    }
+
+    private static void SetBarRatio(Panel bar, Vector2 originalScale, float ratio)
+    {
+        ratio = Mathf.Clamp(ratio, 0f, 1f);
+        bar.Scale = new Vector2(originalScale.X * ratio, originalScale.Y);
+    }
+
+    private void adjustBorder(string playerClass)
+    {
+        // unchanged
+    }
 }

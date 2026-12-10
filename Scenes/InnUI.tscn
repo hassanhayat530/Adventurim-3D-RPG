@@ -1,6 +1,6 @@
-[gd_scene load_steps=18 format=3 uid="uid://c7k0t5klpl16n"]
+[gd_scene format=3 uid="uid://c7k0t5klpl16n"]
 
-[ext_resource type="Script" uid="uid://c8tqhwce31yap" path="res://Scripts/InnUi.cs" id="1_nvnmu"]
+[ext_resource type="Script" uid="uid://c8tqhwce31yap" path="res://Scripts/Menus/InnUi.cs" id="1_nvnmu"]
 [ext_resource type="FontFile" uid="uid://d4drnk6af7833" path="res://fonts/alagard.ttf" id="2_nvnmu"]
 [ext_resource type="Texture2D" uid="uid://djmvyfujogdqq" path="res://images/backgrounds/inn_bg.png" id="2_ovloh"]
 [ext_resource type="PackedScene" uid="uid://bcckj8xpuaoxk" path="res://Scenes/SceneTransition.tscn" id="4_180ql"]

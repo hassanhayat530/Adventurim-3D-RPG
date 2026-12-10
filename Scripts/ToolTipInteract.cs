@@ -33,7 +33,6 @@ public partial class ToolTipInteract : Control
 
     public void update()
     {
-        GD.Print("Update Tooltip called");
         if (invUISlot._inventorySlot.item != null)
         {
             InventoryItem item = invUISlot._inventorySlot.item;

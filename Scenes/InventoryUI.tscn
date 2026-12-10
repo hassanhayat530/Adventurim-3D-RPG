@@ -1,10 +1,10 @@
-[gd_scene load_steps=68 format=3 uid="uid://d34yo8v1xpeoh"]
+[gd_scene format=3 uid="uid://d34yo8v1xpeoh"]
 
-[ext_resource type="Script" uid="uid://c5i3mdytqu50l" path="res://Inventory/InventoryUi.cs" id="1_lm8dl"]
+[ext_resource type="Script" uid="uid://c5i3mdytqu50l" path="res://Scripts/Inventory/InventoryUi.cs" id="1_lm8dl"]
 [ext_resource type="Texture2D" uid="uid://cbrcpxi3ipi6n" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/SpriteSheet/Inventory Book SpriteSheet.png" id="2_ji7tt"]
 [ext_resource type="Texture2D" uid="uid://cepohdrixcyre" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/Sprites/Inventory Book/Book Content Appear/Style 1/1.png" id="3_13el3"]
 [ext_resource type="Texture2D" uid="uid://ki0fnj4tu3sc" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Adventure Book/Sprites/Adventure Book/Book Open & Close/Simple Book/Open/1.png" id="3_l0kw2"]
-[ext_resource type="PackedScene" uid="uid://0v6m5fm0cbv1" path="res://Scenes/InvUISlot.tscn" id="3_ut0it"]
+[ext_resource type="PackedScene" uid="uid://0v6m5fm0cbv1" path="res://Scenes/invUISlot.tscn" id="3_ut0it"]
 [ext_resource type="Texture2D" uid="uid://crmot1n1d7atx" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/Sprites/Inventory Book/Book Content Appear/Style 1/2.png" id="4_esbnp"]
 [ext_resource type="Script" uid="uid://davfn0nxvvudm" path="res://Scenes/InventoryProperties.cs" id="4_ji7tt"]
 [ext_resource type="Texture2D" uid="uid://cqubg3ei83ptk" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Adventure Book/Sprites/Adventure Book/Book Open & Close/Simple Book/Open/2.png" id="4_rri6t"]

@@ -21,7 +21,9 @@ public partial class EquipHand : Panel
 	public void UpdateHand()
 	{
 		// Get the item in the hand and update the display
-		InventoryItem itemHeld = Hand == "RightHand" ? GlobalScript.Instance.Equipment["Weapon"] : GlobalScript.Instance.Equipment["Ring1"];
+		InventoryItem itemHeld = Hand == "RightHand"
+			? GlobalScript.Instance.Equipment.Slots["Weapon"]
+			: GlobalScript.Instance.Equipment.Slots["Ring1"];
 
 		// If there is no item, hide the display
 		if (itemHeld == null)

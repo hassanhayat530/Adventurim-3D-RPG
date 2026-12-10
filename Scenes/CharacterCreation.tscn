@@ -5,18 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://c2k83fhlra8ph" path="res://images/ui/border2.png" id="2_imp8f"]
 [ext_resource type="Texture2D" uid="uid://baxaktjjaw2r2" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_10.png" id="3_d478l"]
 [ext_resource type="Script" uid="uid://dji6mc4wip5wo" path="res://Scripts/Character Creation/Portrait.cs" id="4_lpe55"]
-[ext_resource type="Texture2D" uid="uid://q4g5tf7hy6c3" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_14.png" id="5_d478l"]
-[ext_resource type="Texture2D" uid="uid://mvn7k431n6j" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_13.png" id="6_hb6fo"]
-[ext_resource type="Texture2D" uid="uid://bm42h5uyeghy5" path="res://images/portraits/soldier_border.png" id="7_7spba"]
-[ext_resource type="Texture2D" uid="uid://vq0udoilmnel" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_04.png" id="8_7spba"]
-[ext_resource type="Texture2D" uid="uid://crdcd14mqro6p" path="res://images/portraits/rogue_border.png" id="9_b7y7e"]
 [ext_resource type="FontFile" uid="uid://d4drnk6af7833" path="res://fonts/alagard.ttf" id="10_b7y7e"]
-[ext_resource type="Texture2D" uid="uid://dy3l7qurhdjra" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_08.png" id="10_u6nar"]
-[ext_resource type="Texture2D" uid="uid://drkx37hc2oixs" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_02.png" id="11_b7y7e"]
+[ext_resource type="Resource" uid="uid://cr3xcoquap73f" path="res://Resources/PlayerClasses/Soldier.tres" id="12_eheue"]
 [ext_resource type="FontFile" uid="uid://cidrwvvpb4g0j" path="res://fonts/MyDearestBit.ttf" id="12_fer3t"]
-[ext_resource type="Texture2D" uid="uid://bpgntkidb7pb8" path="res://images/portraits/sorcerer_border.png" id="12_m52j2"]
+[ext_resource type="Resource" uid="uid://cckw7jkkrlaau" path="res://Resources/PlayerClasses/Rogue.tres" id="13_imp8f"]
 [ext_resource type="Script" uid="uid://cilj6vr3n3kof" path="res://Scripts/ToolTipInteract.cs" id="14_gbkpn"]
 [ext_resource type="Texture2D" uid="uid://bddto7qf1bw8q" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Adventure Book/SpriteSheet/Book SpriteSheet.png" id="14_m52j2"]
+[ext_resource type="Resource" uid="uid://crbvvf28qt8m2" path="res://Resources/PlayerClasses/Sorcerer.tres" id="14_y0k8x"]
 [ext_resource type="PackedScene" uid="uid://dsqbeyyp55evt" path="res://Scenes/prefabs/tooltip.tscn" id="15_hkprm"]
 [ext_resource type="Script" uid="uid://b5v6dw3gvohoa" path="res://Scripts/Character Creation/ClassLabel.cs" id="16_arhgj"]
 [ext_resource type="Script" uid="uid://cxfl2m5oq1l16" path="res://Scripts/Character Creation/SexLabel.cs" id="18_gswci"]
@@ -253,15 +248,6 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_vb0d4")
 script = ExtResource("4_lpe55")
 classLabel = NodePath("../../../OptionsLabel/ClassLabel")
 sexLabel = NodePath("../../../OptionsLabel/SexLabel/Sex")
-soldierMaleTexture = ExtResource("5_d478l")
-soldierFemaleTexture = ExtResource("6_hb6fo")
-soldierBorderTexture = ExtResource("7_7spba")
-rogueMaleTexture = ExtResource("3_d478l")
-rogueFemaleTexture = ExtResource("8_7spba")
-rogueBorderTexture = ExtResource("9_b7y7e")
-sorcererMaleTexture = ExtResource("10_u6nar")
-sorcererFemaleTexture = ExtResource("11_b7y7e")
-sorcererBorderTexture = ExtResource("12_m52j2")
 
 [node name="Borders" type="Control" parent="." unique_id=1194342693]
 visible = false
@@ -918,6 +904,7 @@ dexterityValue = NodePath("../../AttributeLabel/DexterityLabel/DexterityValue")
 intelligenceValue = NodePath("../../AttributeLabel/IntelligenceLabel/IntelligenceValue")
 charismaValue = NodePath("../../AttributeLabel/CharismaLabel/CharismaValue")
 speedValue = NodePath("../../AttributeLabel/SpeedLabel/SpeedValue")
+_classes = Array[Object]([ExtResource("12_eheue"), ExtResource("13_imp8f"), ExtResource("14_y0k8x")])
 
 [node name="Line2D" type="Line2D" parent="OptionsLabel/ClassLabel" unique_id=379132113]
 position = Vector2(60.7844, 22.0588)

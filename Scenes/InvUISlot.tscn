@@ -1,6 +1,6 @@
-[gd_scene load_steps=22 format=3 uid="uid://0v6m5fm0cbv1"]
+[gd_scene format=3 uid="uid://0v6m5fm0cbv1"]
 
-[ext_resource type="Script" uid="uid://b420fr07h7wo0" path="res://Inventory/InvUISlot.cs" id="1_qvsgw"]
+[ext_resource type="Script" uid="uid://b420fr07h7wo0" path="res://Scripts/Inventory/InvUISlot.cs" id="1_qvsgw"]
 [ext_resource type="Texture2D" uid="uid://diy5dtavn6c52" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/Sprites/Content/5 Holders/7.png" id="2_absto"]
 [ext_resource type="Texture2D" uid="uid://4vgir281bjy3" path="res://addons/UI addons/craftpix/pixelart armor icons 5/leather/icons_6_2_12.png" id="3_7l436"]
 [ext_resource type="FontFile" uid="uid://cidrwvvpb4g0j" path="res://fonts/MyDearestBit.ttf" id="3_absto"]
@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://eftvtlhj61hb" path="res://sounds/sfx/interface/interface1.wav" id="6_grfg7"]
 [ext_resource type="Texture2D" uid="uid://caolofs4fyj1j" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/Sprites/Content/6 Highlighter/2.png" id="7_7l436"]
 [ext_resource type="AudioStream" uid="uid://dkosnmpghwe8w" path="res://sounds/sfx/inventory/metal-ringing.wav" id="7_grfg7"]
-[ext_resource type="PackedScene" uid="uid://dsqbeyyp55evt" path="res://Scenes/prefabs/Tooltip.tscn" id="8_6e1m0"]
+[ext_resource type="PackedScene" uid="uid://dsqbeyyp55evt" path="res://Scenes/prefabs/tooltip.tscn" id="8_6e1m0"]
 [ext_resource type="Texture2D" uid="uid://07ngredrtgk3" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/Sprites/Content/6 Highlighter/3.png" id="8_f436i"]
 [ext_resource type="Texture2D" uid="uid://pdivinxx04ob" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/Sprites/Content/6 Highlighter/4.png" id="9_01ggf"]
 [ext_resource type="Texture2D" uid="uid://bqjdqnj5w3cbn" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/Sprites/Content/2 Icons/1.png" id="10_7l436"]

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2dets3qqjtba"]
 
 [ext_resource type="Texture2D" uid="uid://bp6d7ta2k8jvx" path="res://addons/UI addons/Complete_UI_Book_Styles_Pack_Free_v1.0/01_TravelBookLite/Sprites/UI_TravelBook_BookCover01a.png" id="1_u61y6"]
-[ext_resource type="Script" uid="uid://vj8pye4bsiax" path="res://Scripts/ApiKeySettings.cs" id="1_w42o8"]
+[ext_resource type="Script" uid="uid://vj8pye4bsiax" path="res://Scripts/Menus/ApiKeySettings.cs" id="1_w42o8"]
 [ext_resource type="FontFile" uid="uid://d4drnk6af7833" path="res://fonts/alagard.ttf" id="2_w42o8"]
 [ext_resource type="FontFile" uid="uid://cidrwvvpb4g0j" path="res://fonts/MyDearestBit.ttf" id="3_u61y6"]
 

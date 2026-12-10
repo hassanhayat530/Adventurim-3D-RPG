@@ -20,13 +20,14 @@ public partial class AcceptButton : Label
 	{
 		if (name.Text.Length > 0)
 		{
-			GlobalScript.Instance.PlayerName = name.Text;
-			GlobalScript.Instance.UpdateMaxHealth();
-			GlobalScript.Instance.PlayerHealth = GlobalScript.Instance.PlayerMaxHealth;
-			GlobalScript.Instance.UpdateMaxMana();
-			GlobalScript.Instance.PlayerMana = GlobalScript.Instance.PlayerMaxMana - 50;
-			GD.Print("Max Mana: " + GlobalScript.Instance.PlayerMaxMana);
-			GD.Print("Mana: " + GlobalScript.Instance.PlayerMana);
+			var player = GlobalScript.Instance.Player;
+
+			player.Name = name.Text;
+			player.FillWells();
+			player.Mana.SetCurrent(player.Mana.Max - 50);   // debug
+
+			GD.Print("Max Mana: " + player.Mana.Max);
+			GD.Print("Mana: " + player.Mana.Current);
 
 			GlobalScript.Instance.DayChanged = true;
 			sceneTransition.changeScene("res://Scenes/Town.tscn", true);

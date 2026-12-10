@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ClassDefinition" format=3 uid="uid://crbvvf28qt8m2"]
+
+[ext_resource type="Texture2D" uid="uid://cmjfys8mrj8h3" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_20.png" id="1_1kr2w"]
+[ext_resource type="Script" uid="uid://0rte22mivg4y" path="res://Scripts/Player/ClassDefinition.cs" id="1_6k8oq"]
+[ext_resource type="Texture2D" uid="uid://d4jmygdxn4dbj" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_24.png" id="1_cvg7b"]
+
+[resource]
+script = ExtResource("1_6k8oq")
+DisplayName = "Sorcerer"
+Constitution = 15
+Dexterity = 15
+Intelligence = 25
+Charisma = 15
+Speed = 20
+MalePortrait = ExtResource("1_1kr2w")
+FemalePortrait = ExtResource("1_cvg7b")
+ConstitutionPerLevel = 3
+DexterityPerLevel = 3
+IntelligencePerLevel = 5
+CharismaPerLevel = 3
+SpeedPerLevel = 4
+metadata/_custom_type_script = "uid://0rte22mivg4y"

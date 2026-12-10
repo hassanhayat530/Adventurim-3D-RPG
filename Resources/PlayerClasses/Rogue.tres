@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ClassDefinition" format=3 uid="uid://cckw7jkkrlaau"]
+
+[ext_resource type="Texture2D" uid="uid://vq0udoilmnel" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_04.png" id="1_hkckj"]
+[ext_resource type="Script" uid="uid://0rte22mivg4y" path="res://Scripts/Player/ClassDefinition.cs" id="1_r01na"]
+[ext_resource type="Texture2D" uid="uid://baxaktjjaw2r2" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_10.png" id="1_xrymm"]
+
+[resource]
+script = ExtResource("1_r01na")
+DisplayName = "Rogue"
+Dexterity = 25
+Charisma = 20
+Speed = 25
+MalePortrait = ExtResource("1_xrymm")
+FemalePortrait = ExtResource("1_hkckj")
+DexterityPerLevel = 5
+CharismaPerLevel = 4
+SpeedPerLevel = 5
+metadata/_custom_type_script = "uid://0rte22mivg4y"

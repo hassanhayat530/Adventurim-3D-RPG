@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ClassDefinition" format=3 uid="uid://cr3xcoquap73f"]
+
+[ext_resource type="Texture2D" uid="uid://mvn7k431n6j" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_13.png" id="1_16v6c"]
+[ext_resource type="Script" uid="uid://0rte22mivg4y" path="res://Scripts/Player/ClassDefinition.cs" id="1_vhngm"]
+[ext_resource type="Texture2D" uid="uid://q4g5tf7hy6c3" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_14.png" id="1_x3xuq"]
+
+[resource]
+script = ExtResource("1_vhngm")
+Constitution = 25
+Strength = 25
+Dexterity = 15
+Speed = 15
+MalePortrait = ExtResource("1_x3xuq")
+FemalePortrait = ExtResource("1_16v6c")
+ConstitutionPerLevel = 5
+StrengthPerLevel = 5
+DexterityPerLevel = 3
+SpeedPerLevel = 3
+metadata/_custom_type_script = "uid://0rte22mivg4y"

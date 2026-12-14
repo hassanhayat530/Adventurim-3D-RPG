@@ -21,8 +21,8 @@ public partial class InnUi : Control
 		GlobalScript.Instance.Day += 1;
 		GlobalScript.Instance.DayChanged = true;
 		GlobalScript.Instance.isNight = false;
-		GlobalScript.Instance.PlayerHealth = GlobalScript.Instance.PlayerMaxHealth;
-		GlobalScript.Instance.PlayerMana = GlobalScript.Instance.PlayerMaxMana;
+		GlobalScript.Instance.Player.Health.SetCurrent(GlobalScript.Instance.Player.Health.Max);
+		GlobalScript.Instance.Player.Mana.SetCurrent(GlobalScript.Instance.Player.Mana.Max);
 
 		GlobalScript.Instance.SaveGame();
 

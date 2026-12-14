@@ -25,7 +25,7 @@ public partial class InvUISlot : Panel
 	private AudioStreamPlayer2D _denySound;
 	public override void _Ready()
 	{
-		_playerInventory = GlobalScript.Instance.PlayerInventory;
+		_playerInventory = GlobalScript.Instance.Player.Inventory;
     	_merchantInventory = GlobalScript.Instance.MerchantInventory;
 
 		if (_playerInventory == null) GD.PrintErr($"{Name}: player inventory is null");
@@ -163,12 +163,12 @@ public partial class InvUISlot : Panel
 			if (!_equipSymbol.Visible)
 			{
 				ResetEquipped(type);
-				GlobalScript.Instance.Equipment.Set(type, itemHeld);
+				GlobalScript.Instance.Player.Equipment.Set(type, itemHeld);
 				Equip(true);
 			}
 			else
 			{
-				GlobalScript.Instance.Equipment.Clear(type);
+				GlobalScript.Instance.Player.Equipment.Clear(type);
 				Equip(false);
 			}
 		}
@@ -183,7 +183,7 @@ public partial class InvUISlot : Panel
 		if (!_playerInventory.RemoveAt(GetIndex())) { _denySound.Play(); return; }
 		_playerInventory.Insert(_goldReference, saleValue);
 
-		if (GlobalScript.Instance.Equipment.Unequip(item) != null)
+		if (GlobalScript.Instance.Player.Equipment.Unequip(item) != null)
 			_inventorySlot.equipped = false;
 	}
 
@@ -191,7 +191,7 @@ public partial class InvUISlot : Panel
 	{
 		int buyingValue = Convert.ToInt32(item.Value * GlobalScript.Instance.PlayerBuyingRatio);
 
-		if (GlobalScript.Instance.PlayerGold < buyingValue) { _denySound.Play(); return; }
+		if (GlobalScript.Instance.Player.Inventory.CountOf(_goldReference) < buyingValue) { _denySound.Play(); return; }
 		if (!_playerInventory.Insert(item)) { _denySound.Play(); return; }   // inventory full
 
 		_playerInventory.Remove(_goldReference, buyingValue);

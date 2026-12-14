@@ -86,4 +86,34 @@ public partial class PlayerCharacter : Resource
 		Health.SetCurrent(Health.Max);
 		Mana.SetCurrent(Mana.Max);
 	}
+
+    public bool ApplyEffect(LLMService.ScenarioEffect effect, ItemDatabase items)
+    {
+        switch (effect.Type)
+        {
+            case "stat_reward":
+            case "stat_penalty":
+                if (!System.Enum.TryParse(effect.Stat, true, out Attribute attr))
+                {
+                    GD.PrintErr("Unknown stat from scenario: " + effect.Stat);
+                    return false;
+                }
+                int amount = Mathf.Clamp(effect.Amount, 0, 5);
+                Stats.AddBase(attr, effect.Type == "stat_penalty" ? -amount : amount);
+                return true;
+
+            case "item_reward":
+                InventoryItem item = items.Get(effect.ItemId);
+                if (item == null) return false;
+                return Inventory.Insert(item);     // false if the bag is full
+
+            case "combat":
+            case "neutral":
+                return true;                        // handled elsewhere / nothing to do
+
+            default:
+                GD.PrintErr("Unknown effect type: " + effect.Type);
+                return false;
+        }
+    }
 }

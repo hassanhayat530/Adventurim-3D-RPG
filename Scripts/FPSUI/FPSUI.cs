@@ -31,13 +31,13 @@ public partial class FPSUI : Control
         _portraitStyleBox.Texture = GlobalScript.Instance.Player.Portrait;
 
         var global = GlobalScript.Instance;
-        global.Health.ValueChanged += OnHealthChanged;
-        global.Mana.ValueChanged += OnManaChanged;
+        global.Player.Health.ValueChanged += OnHealthChanged;
+        global.Player.Mana.ValueChanged += OnManaChanged;
         global.GameLoaded += OnGameLoaded;
 
         // Draw the initial state: signals only fire on future changes.
-        OnHealthChanged(global.Health.Current, global.Health.Max);
-        OnManaChanged(global.Mana.Current, global.Mana.Max);
+        OnHealthChanged(global.Player.Health.Current, global.Player.Health.Max);
+        OnManaChanged(global.Player.Mana.Current, global.Player.Mana.Max);
         UpdateExperienceBar();
     }
 
@@ -47,8 +47,8 @@ public partial class FPSUI : Control
     {
         var global = GlobalScript.Instance;
         if (global == null) return;
-        global.Health.ValueChanged -= OnHealthChanged;
-        global.Mana.ValueChanged -= OnManaChanged;
+        global.Player.Health.ValueChanged -= OnHealthChanged;
+        global.Player.Mana.ValueChanged -= OnManaChanged;
         global.GameLoaded -= OnGameLoaded;
     }
 
@@ -61,15 +61,15 @@ public partial class FPSUI : Control
     private void OnGameLoaded()
     {
         var g = GlobalScript.Instance;
-        OnHealthChanged(g.Health.Current, g.Health.Max);
-        OnManaChanged(g.Mana.Current, g.Mana.Max);
+        OnHealthChanged(g.Player.Health.Current, g.Player.Health.Max);
+        OnManaChanged(g.Player.Mana.Current, g.Player.Mana.Max);
         UpdateExperienceBar();
     }
 
     public void UpdateExperienceBar()
     {
         var global = GlobalScript.Instance;
-        float ratio = global.NextXPGoal <= 0 ? 0 : (float)global.PlayerXP / global.NextXPGoal;
+        float ratio = global.Player.NextXPGoal <= 0 ? 0 : (float)global.Player.XP / global.Player.NextXPGoal;
         SetBarRatio(_experienceBar, _experienceBarOriginalScale, ratio);
     }
 

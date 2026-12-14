@@ -46,7 +46,7 @@ public partial class InventoryUi : Control
         _bookAppear.PlayBackwards("default");
         _bookAppear.Visible = false;
 
-        GlobalScript.Instance.Equipment.EquipmentChanged += OnEquipmentChanged;
+        GlobalScript.Instance.Player.Equipment.EquipmentChanged += OnEquipmentChanged;
         GlobalScript.Instance.GameLoaded += OnGameLoaded;
         UpdateSlots();
         Visible = false;
@@ -55,7 +55,7 @@ public partial class InventoryUi : Control
     public override void _ExitTree()
     {
         if (GlobalScript.Instance != null)
-            GlobalScript.Instance.Equipment.EquipmentChanged -= OnEquipmentChanged;
+            GlobalScript.Instance.Player.Equipment.EquipmentChanged -= OnEquipmentChanged;
             GlobalScript.Instance.GameLoaded -= OnGameLoaded;
     }
 
@@ -68,7 +68,7 @@ public partial class InventoryUi : Control
 
     private void RefreshEquipmentSlot(EquipmentSlot slot)
     {
-        InventoryItem item = GlobalScript.Instance.Equipment.Get(slot.EquipmentType);
+        InventoryItem item = GlobalScript.Instance.Player.Equipment.Get(slot.EquipmentType);
         if (item != null) slot.Fill(item);
         else slot.Empty();
     }

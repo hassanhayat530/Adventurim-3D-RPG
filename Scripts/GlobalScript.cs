@@ -11,27 +11,6 @@ public partial class GlobalScript : Node
     // ------------------------------------------- Player-specific fields ----------------------------------------------
     public PlayerCharacter Player { get; set; } = new PlayerCharacter();
 
-    // Forwarders, I will delete each as call sites change
-    public StatBlock Stats => Player.Stats;
-    public EquipmentSet Equipment => Player.Equipment;
-    public PointWell Health => Player.Health;
-    public PointWell Mana => Player.Mana;
-    public Inventory PlayerInventory { get => Player.Inventory; set => Player.Inventory = value; }
-
-    public string PlayerName  { get => Player.Name; set => Player.Name = value; }
-    public string PlayerClass { get => Player.ClassName; }
-    public string PlayerSex   { get => Player.Sex; set => Player.Sex = value; }
-    public int PlayerLevel    { get => Player.Level; set => Player.Level = value; }
-    public int PlayerXP       { get => Player.XP; set => Player.XP = value; }
-    public int NextXPGoal     { get => Player.NextXPGoal; set => Player.NextXPGoal = value; }
-    public Texture2D PlayerPortraitBorder { get => Player.PortraitBorder; set => Player.PortraitBorder = value; }
-
-    public float PlayerMaxHealth { get => Health.Max; set => Health.SetMax(value); }
-    public float PlayerHealth    { get => Health.Current; set => Health.SetCurrent(value); }
-    public float PlayerMaxMana   { get => Mana.Max; set => Mana.SetMax(value); }
-    public float PlayerMana      { get => Mana.Current; set => Mana.SetCurrent(value); }
-
-    public int PlayerGold => Player.Inventory.CountOf(GoldItem);
     public float PlayerSellingRatio;
     public float PlayerBuyingRatio;
 
@@ -45,10 +24,9 @@ public partial class GlobalScript : Node
     public ItemSpawn MerchantLowLevelSpawn = GD.Load <ItemSpawn>("res://Resources/Inventory/ItemSpawns/LowLevelMerchantItems.tres");
     public bool InInventory { get; set; } = false;
 
-    private static readonly InventoryItem GoldItem = GD.Load<InventoryItem>("res://Resources/Inventory/Items/Gold.tres");
-
     public Godot.Vector3 PlayerTownPosition { get; set; } = new Godot.Vector3(3.9f, 1f, 39.8f);
     public Godot.Vector3 PlayerTownRotation { get; set; } = new Godot.Vector3(0f, 0f, 0f);
+    public ItemDatabase ItemDatabase = GD.Load<ItemDatabase>("res://Resources/Databases/LowTierItemDatabase.tres");
 
     [Signal] public delegate void GameLoadedEventHandler();
 

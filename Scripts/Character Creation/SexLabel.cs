@@ -18,7 +18,7 @@ public partial class SexLabel : Label
 		{
 			++currSexIndex;
 			sex.Text = sexes[currSexIndex];
-			GlobalScript.Instance.PlayerSex = sexes[currSexIndex];
+			GlobalScript.Instance.Player.Sex = sexes[currSexIndex];
 		}
 	}
 
@@ -28,7 +28,7 @@ public partial class SexLabel : Label
 		{
 			--currSexIndex;
 			sex.Text = sexes[currSexIndex];
-			GlobalScript.Instance.PlayerSex = sexes[currSexIndex];
+			GlobalScript.Instance.Player.Sex = sexes[currSexIndex];
 		}
 	}
 }

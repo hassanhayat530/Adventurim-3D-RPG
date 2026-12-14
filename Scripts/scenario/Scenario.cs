@@ -37,31 +37,50 @@ public partial class Scenario : Control
 			btn.AddThemeColorOverride("font_pressed_color", new Color(0f, 0f, 0f));
 			btn.AddThemeColorOverride("font_focus_color", new Color(0.71f, 0f, 0.43f));
 			btn.AddThemeFontOverride("font", ResourceLoader.Load<Font>("res://fonts/alagard.ttf"));
-			btn.Pressed += () => OnChoiceSelected(choice.Id, choice.Label);
+			btn.Pressed += () => OnChoiceSelected(choice.Id);
 
 			_choicesContainer.AddChild(btn);
 		}
 	}
 
-	private async void OnChoiceSelected(string choiceId, string choiceText)
+	private async void OnChoiceSelected(string choiceId)
 	{
 		foreach (Node child in _choicesContainer.GetChildren())
-			child.QueueFree();
+			if (child is Button b) b.Disabled = true;      // stop double-clicks during the call
 
-		_choiceSelectedLabel.Visible = true;
-		_choiceSelectedLabel.Text = $"> You {choiceText}...";
+		LLMService.ScenarioResolution resolution;
+		try
+		{
+			resolution = await GetNode<LLMService>("/root/LLMService")
+				.RequestResolution(scenarioData, choiceId);
+		}
+		catch (System.Exception e)
+		{
+			GD.PrintErr("Resolution failed: " + e.Message);
+			_narrativeLabel.Text = "Nothing comes of it.";
+			return;
+		}
 
-		GD.Print("Player picked: " + choiceId);
+		_narrativeLabel.Text = resolution.ResolutionText;
+		DispatchEffect(resolution.Effect);
+	}
 
-		LLMService.ScenarioResolution requestResolution = await GetNode<LLMService>("/root/LLMService").RequestResolution(scenarioData, choiceId);
-		
-		_resolutionLabel.Visible = true;
-		_resolutionLabel.Text = requestResolution.ResolutionText;
-		GD.Print(requestResolution.ResolutionText);
-		GD.Print("Effect Type = " + requestResolution.Effect.Type);
-		GD.Print("Enemy ID = " + requestResolution.Effect.EnemyId);
-		GD.Print("Item ID = " + requestResolution.Effect.ItemId);
-		GD.Print("Stat = " + requestResolution.Effect.Stat);
-		GD.Print("Amount = " + requestResolution.Effect.Amount);
+	private void DispatchEffect(LLMService.ScenarioEffect effect)
+	{
+		PlayerCharacter player = GlobalScript.Instance.Player;
+
+		if (effect.Type == "combat")
+		{
+			GameEvents.Instance.EmitSignal(
+				GameEvents.SignalName.CombatTriggered, effect.EnemyId);
+			QueueFree();                                   // close the scenario UI
+			return;
+		}
+
+		bool applied = player.ApplyEffect(effect, GlobalScript.Instance.ItemDatabase);
+
+		if (!applied && effect.Type == "item_reward")
+			GameEvents.Instance.EmitSignal(
+				GameEvents.SignalName.RewardFailed, "Your pack is full.");
 	}
 }

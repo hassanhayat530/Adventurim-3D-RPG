@@ -15,6 +15,23 @@ region_rect = Rect2(70.13334, 58.4, 319.46667, 126.60001)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jlws2"]
 
+[sub_resource type="Animation" id="Animation_kjwlu"]
+resource_name = "Loading"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TopMarginContainer/ContentMarginContainer/VBoxContainer/LoadingLabel:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [" .
+", "..", "...", "...."]
+}
+
 [sub_resource type="Animation" id="Animation_dwi68"]
 resource_name = "Open"
 length = 0.5
@@ -45,14 +62,28 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(0, 1080)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TopMarginContainer/ContentMarginContainer/VBoxContainer/LoadingLabel:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [" 
+"]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4bjid"]
 _data = {
+&"Loading": SubResource("Animation_kjwlu"),
 &"Open": SubResource("Animation_dwi68"),
 &"RESET": SubResource("Animation_ucutq")
 }
 
-[node name="Scenario" type="Control" unique_id=1227334211 node_paths=PackedStringArray("_titleLabel", "_narrativeLabel", "_choiceSelectedLabel", "_resolutionLabel", "_choicesContainer", "_animationPlayer")]
+[node name="Scenario" type="Control" unique_id=1227334211 node_paths=PackedStringArray("_titleLabel", "_narrativeLabel", "_choiceSelectedLabel", "_resolutionLabel", "_choicesContainer", "_animationPlayer", "_loadingLabel", "_continueButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,6 +99,8 @@ _choiceSelectedLabel = NodePath("TopMarginContainer/ContentMarginContainer/VBoxC
 _resolutionLabel = NodePath("TopMarginContainer/ContentMarginContainer/VBoxContainer/ResolutionContainer/ResolutionLabel")
 _choicesContainer = NodePath("TopMarginContainer/ContentMarginContainer/VBoxContainer/ChoicesContainer")
 _animationPlayer = NodePath("AnimationPlayer")
+_loadingLabel = NodePath("TopMarginContainer/ContentMarginContainer/VBoxContainer/LoadingLabel")
+_continueButton = NodePath("TopMarginContainer/ContentMarginContainer/VBoxContainer/ContinueButton")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1137423221]
 layout_mode = 1
@@ -198,6 +231,16 @@ text = "> You bow and speak calmly...
 "
 fit_content = true
 
+[node name="LoadingLabel" type="RichTextLabel" parent="TopMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=1426593671]
+visible = false
+layout_mode = 2
+theme_override_colors/default_color = Color(0.7137255, 0, 0.43137255, 1)
+theme_override_fonts/normal_font = ExtResource("4_rc7y5")
+theme_override_font_sizes/normal_font_size = 40
+text = " 
+"
+fit_content = true
+
 [node name="ResolutionContainer" type="MarginContainer" parent="TopMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=567179369]
 layout_mode = 2
 
@@ -211,6 +254,11 @@ text = "The skeletal figure regards you with what might be curiosity, its violet
 
 "
 fit_content = true
+
+[node name="ContinueButton" type="Button" parent="TopMarginContainer/ContentMarginContainer/VBoxContainer" unique_id=15578541]
+visible = false
+layout_mode = 2
+text = "Continue"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=67446651]
 libraries/ = SubResource("AnimationLibrary_4bjid")

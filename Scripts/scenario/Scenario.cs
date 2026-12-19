@@ -8,8 +8,11 @@ public partial class Scenario : Control
 	[Export] private RichTextLabel _resolutionLabel;
 	[Export] private VBoxContainer _choicesContainer;
 	[Export] private AnimationPlayer _animationPlayer;
+	[Export] private RichTextLabel _loadingLabel;
+	[Export] private Button _continueButton;
 
 	private LLMService.ScenarioData scenarioData;
+	private string _pendingEnemyId;
 
 	public void DisplayScenario(LLMService.ScenarioData scenario)
 	{
@@ -18,6 +21,7 @@ public partial class Scenario : Control
 		_narrativeLabel.Text = scenarioData.Narrative;
 		_titleLabel.Text = scenarioData.Title;
 
+		// free previous choice buttons 
 		foreach (Node child in _choicesContainer.GetChildren())
 			child.QueueFree();
 
@@ -28,25 +32,62 @@ public partial class Scenario : Control
 			Button btn = new();
 			btn.Text = $"{i + 1}. {choice.Label}";
 			btn.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
-			btn.AddThemeStyleboxOverride("normal", new StyleBoxEmpty());
-			btn.AddThemeStyleboxOverride("hover", new StyleBoxEmpty());
-			btn.AddThemeStyleboxOverride("pressed", new StyleBoxEmpty());
-			btn.AddThemeFontSizeOverride("font_size", 30);
-			btn.AddThemeColorOverride("font_color", new Color(0.25f, 0f, 0.43f));
-			btn.AddThemeColorOverride("font_hover_color", new Color(0.71f, 0f, 0.43f));
-			btn.AddThemeColorOverride("font_pressed_color", new Color(0f, 0f, 0f));
-			btn.AddThemeColorOverride("font_focus_color", new Color(0.71f, 0f, 0.43f));
-			btn.AddThemeFontOverride("font", ResourceLoader.Load<Font>("res://fonts/alagard.ttf"));
-			btn.Pressed += () => OnChoiceSelected(choice.Id);
+			ApplyThemeOverrides(btn);
+			btn.Pressed += () => OnChoiceSelected(choice.Id, choice.Label);
 
 			_choicesContainer.AddChild(btn);
 		}
 	}
 
-	private async void OnChoiceSelected(string choiceId)
+	private void ApplyThemeOverrides(Control control)
 	{
+		control.AddThemeStyleboxOverride("normal", new StyleBoxEmpty());
+		control.AddThemeStyleboxOverride("hover", new StyleBoxEmpty());
+		control.AddThemeStyleboxOverride("pressed", new StyleBoxEmpty());
+		control.AddThemeFontSizeOverride("font_size", 30);
+		control.AddThemeColorOverride("font_color", new Color(0.25f, 0f, 0.43f));
+		control.AddThemeColorOverride("font_hover_color", new Color(0.71f, 0f, 0.43f));
+		control.AddThemeColorOverride("font_pressed_color", new Color(0f, 0f, 0f));
+		control.AddThemeColorOverride("font_focus_color", new Color(0.71f, 0f, 0.43f));
+		control.AddThemeFontOverride("font", ResourceLoader.Load<Font>("res://fonts/alagard.ttf"));
+	}
+
+	private void ShowResolution(LLMService.ScenarioResolution resolution, string choiceLabel)
+	{
+		_resolutionLabel.Visible = true;
+		_resolutionLabel.Text = resolution.ResolutionText;
+
+		_continueButton.Visible = true;
+		ApplyThemeOverrides(_continueButton);
+		_continueButton.Pressed += Dismiss;
+	}
+
+	private async void Dismiss()
+	{
+		_continueButton.Disabled = true;
+		_animationPlayer.PlayBackwards("Open");
+		await ToSignal(_animationPlayer, AnimationMixer.SignalName.AnimationFinished);
+
+		if (_pendingEnemyId != null)
+			GameEvents.TriggerCombat(_pendingEnemyId);
+
+		QueueFree();
+	}
+
+	private async void OnChoiceSelected(string choiceId, string choiceLabel)
+	{
+		// Disable all buttons to prevent double-clicking and free them to make room for the resolution text.
 		foreach (Node child in _choicesContainer.GetChildren())
-			if (child is Button b) b.Disabled = true;      // stop double-clicks during the call
+		{
+			if (child is Button b) b.Disabled = true;
+			child.QueueFree();
+		}
+
+		_choiceSelectedLabel.Visible = true;
+		_choiceSelectedLabel.Text = $"You {choiceLabel[0].ToString().ToLower() + choiceLabel.Substring(1)}.";
+
+		_loadingLabel.Visible = true;
+		_animationPlayer.Play("Loading");
 
 		LLMService.ScenarioResolution resolution;
 		try
@@ -57,11 +98,19 @@ public partial class Scenario : Control
 		catch (System.Exception e)
 		{
 			GD.PrintErr("Resolution failed: " + e.Message);
-			_narrativeLabel.Text = "Nothing comes of it.";
-			return;
+			resolution = new LLMService.ScenarioResolution
+			{
+				ResolutionText = "Nothing comes of it.",
+				Effect = new LLMService.ScenarioEffect { Type = "neutral" }
+			};
+		}
+		finally
+		{
+			_animationPlayer.Stop();
+			_loadingLabel.Visible = false;
 		}
 
-		_narrativeLabel.Text = resolution.ResolutionText;
+		ShowResolution(resolution, choiceLabel);
 		DispatchEffect(resolution.Effect);
 	}
 
@@ -71,16 +120,13 @@ public partial class Scenario : Control
 
 		if (effect.Type == "combat")
 		{
-			GameEvents.Instance.EmitSignal(
-				GameEvents.SignalName.CombatTriggered, effect.EnemyId);
-			QueueFree();                                   // close the scenario UI
+			_pendingEnemyId = effect.EnemyId;
 			return;
 		}
 
 		bool applied = player.ApplyEffect(effect, GlobalScript.Instance.ItemDatabase);
 
 		if (!applied && effect.Type == "item_reward")
-			GameEvents.Instance.EmitSignal(
-				GameEvents.SignalName.RewardFailed, "Your pack is full.");
+			GameEvents.ReportRewardFailed("Your pack is full. You cannot carry any more items.");
 	}
 }

@@ -13,4 +13,29 @@ public partial class GameEvents : Node
         if (Instance != null) { QueueFree(); return; }
         Instance = this;
     }
+
+    public override void _ExitTree()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    public static void TriggerCombat(string enemyId)
+    {
+        if (Instance == null)
+        {
+            GD.PrintErr("GameEvents autoload missing — combat not triggered: " + enemyId);
+            return;
+        }
+        Instance.EmitSignal(SignalName.CombatTriggered, enemyId);
+    }
+
+    public static void ReportRewardFailed(string reason)
+    {
+        if (Instance == null)
+        {
+            GD.PrintErr("GameEvents autoload missing — " + reason);
+            return;
+        }
+        Instance.EmitSignal(SignalName.RewardFailed, reason);
+    }
 }

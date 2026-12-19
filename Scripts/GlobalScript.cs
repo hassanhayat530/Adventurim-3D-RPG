@@ -27,6 +27,7 @@ public partial class GlobalScript : Node
     public Godot.Vector3 PlayerTownPosition { get; set; } = new Godot.Vector3(3.9f, 1f, 39.8f);
     public Godot.Vector3 PlayerTownRotation { get; set; } = new Godot.Vector3(0f, 0f, 0f);
     public ItemDatabase ItemDatabase = GD.Load<ItemDatabase>("res://Resources/Databases/LowTierItemDatabase.tres");
+    public EnemyDatabase EnemyDatabase = GD.Load<EnemyDatabase>("res://Resources/Databases/LowTierEnemyDatabase.tres");
 
     [Signal] public delegate void GameLoadedEventHandler();
 

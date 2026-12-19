@@ -86,7 +86,7 @@ public partial class PlayerCharacter : Resource
 		Health.SetCurrent(Health.Max);
 		Mana.SetCurrent(Mana.Max);
 	}
-
+    
     public bool ApplyEffect(LLMService.ScenarioEffect effect, ItemDatabase items)
     {
         switch (effect.Type)
@@ -98,18 +98,29 @@ public partial class PlayerCharacter : Resource
                     GD.PrintErr("Unknown stat from scenario: " + effect.Stat);
                     return false;
                 }
-                int amount = Mathf.Clamp(effect.Amount, 0, 5);
-                Stats.AddBase(attr, effect.Type == "stat_penalty" ? -amount : amount);
+
+                int magnitude = Mathf.Clamp(effect.Amount, 1, 5);
+                int signed = effect.Type == "stat_penalty" ? -magnitude : magnitude;
+                float duration = Mathf.Clamp(effect.DurationSeconds, 30f, 300f);
+
+                Stats.ApplyBuff(new Buff
+                {
+                    DisplayName = effect.EffectName ?? (signed < 0 ? "Weakened" : "Empowered"),
+                    Stat = attr,
+                    Amount = signed,
+                    Duration = duration,
+                    RemainingSeconds = duration
+                });
                 return true;
 
             case "item_reward":
                 InventoryItem item = items.Get(effect.ItemId);
                 if (item == null) return false;
-                return Inventory.Insert(item);     // false if the bag is full
+                return Inventory.Insert(item);      // false when the bag is full
 
             case "combat":
             case "neutral":
-                return true;                        // handled elsewhere / nothing to do
+                return true;                         // combat is dispatched by the caller
 
             default:
                 GD.PrintErr("Unknown effect type: " + effect.Type);

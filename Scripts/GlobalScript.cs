@@ -22,7 +22,9 @@ public partial class GlobalScript : Node
     public bool DayChanged { get; set; } = false;
     public Inventory MerchantInventory = GD.Load<Inventory>("res://Resources/Inventory/StoreInventory.tres");
     public ItemSpawn MerchantLowLevelSpawn = GD.Load <ItemSpawn>("res://Resources/Inventory/ItemSpawns/LowLevelMerchantItems.tres");
+
     public bool InInventory { get; set; } = false;
+    public bool InScenario { get; set; } = false;
 
     public Godot.Vector3 PlayerTownPosition { get; set; } = new Godot.Vector3(3.9f, 1f, 39.8f);
     public Godot.Vector3 PlayerTownRotation { get; set; } = new Godot.Vector3(0f, 0f, 0f);
@@ -136,38 +138,44 @@ public partial class GlobalScript : Node
         }
     }
 
-public void LoadGame(string saveName = "savegame.tres")
-{
-    string savePath = $"user://{saveName}";
-    
-    // Check if save file exists
-    if (!FileAccess.FileExists(savePath))
+    public void LoadGame(string saveName = "savegame.tres")
     {
-        GD.PrintErr($"Save file not found: {savePath}");
-        return;
+        string savePath = $"user://{saveName}";
+        
+        // Check if save file exists
+        if (!FileAccess.FileExists(savePath))
+        {
+            GD.PrintErr($"Save file not found: {savePath}");
+            return;
+        }
+        
+        // Load the save game resource
+        var saveGame = GD.Load<SaveGame>(savePath);
+        
+        if (saveGame == null)
+        {
+            GD.PrintErr("Failed to load save game");
+            return;
+        }
+        
+        // Restore data from saveGame to GlobalScript
+        if (saveGame.Player != null)
+        {
+            Player = saveGame.Player;
+            Player.Stats.StatsChanged += Player.RecalculateWells;
+        }
+        Day = saveGame.Day;
+        isNight = saveGame.IsNight;
+        PlayerTownPosition = saveGame.PlayerTownPosition;
+        PlayerTownRotation = saveGame.PlayerTownRotation;
+        
+        EmitSignal(SignalName.GameLoaded);
+        GD.Print("Game loaded successfully");
     }
-    
-    // Load the save game resource
-    var saveGame = GD.Load<SaveGame>(savePath);
-    
-    if (saveGame == null)
+
+    /// Called from GDScript (the FPS controller addon), so this must be a method, not a property.
+    public bool IsUIBlockingInput()
     {
-        GD.PrintErr("Failed to load save game");
-        return;
+        return InInventory || InScenario;
     }
-    
-    // Restore data from saveGame to GlobalScript
-    if (saveGame.Player != null)
-    {
-        Player = saveGame.Player;
-        Player.Stats.StatsChanged += Player.RecalculateWells;
-    }
-    Day = saveGame.Day;
-    isNight = saveGame.IsNight;
-    PlayerTownPosition = saveGame.PlayerTownPosition;
-    PlayerTownRotation = saveGame.PlayerTownRotation;
-    
-    EmitSignal(SignalName.GameLoaded);
-    GD.Print("Game loaded successfully");
-}
 }

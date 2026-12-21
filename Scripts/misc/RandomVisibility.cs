@@ -1,25 +1,54 @@
 using Godot;
+
+[GlobalClass]
 public partial class RandomVisibility : Node3D
 {
     [Export(PropertyHint.Range, "0,1")]
     public float spawnChance { get; set; } = 0.5f;
-    [Export] public RandomVisibility[] conflictingObjects = [];
+
+    [Export] public Godot.Collections.Array<RandomVisibility> conflictingObjects { get; set; } = new();
+
+    // Set true for props outside generated rooms, where nothing calls Decide().
+    [Export] public bool decideOnReady { get; set; } = false;
+
+    private bool _decided;
+    private bool _suppressed;
+
     public override void _Ready()
     {
-        Visible = GD.Randf() < spawnChance;
+        Visible = false;              // stay hidden until the decision is made
+        if (decideOnReady) Decide();
+    }
 
-        if (!Visible)
+    public void Decide()
+    {
+        if (_decided) return;
+        _decided = true;
+
+        if (_suppressed)
         {
             QueueFree();
             return;
         }
 
-        if (Visible && conflictingObjects != null)
+        if (GD.Randf() >= spawnChance)
         {
-            foreach (var obj in conflictingObjects)
-            {
-                obj.Visible = false;
-            }
+            QueueFree();
+            return;
         }
+
+        Visible = true;
+
+        foreach (RandomVisibility other in conflictingObjects)
+        {
+            if (other == null || !IsInstanceValid(other)) continue;
+            other.Suppress();
+        }
+    }
+
+    private void Suppress()
+    {
+        _suppressed = true;
+        if (_decided) QueueFree();
     }
 }

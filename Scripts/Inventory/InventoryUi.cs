@@ -110,6 +110,10 @@ public partial class InventoryUi : Control
 		Visible = true;
 		_isOpen = true;
 		// player.Play("open");
+        
+        // Give mouse access and set flag (so the FPSController can read it and stop movement)
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+		GlobalScript.Instance.InInventory = true;
 
         _bookSprite.Play("default");
         await ToSignal(_bookSprite, "animation_finished");
@@ -121,14 +125,6 @@ public partial class InventoryUi : Control
         await ToSignal(_bookAppear, "animation_finished");
 
         UpdateSlots();
-
-		Input.MouseMode = Input.MouseModeEnum.Visible;
-
-		// Use process mode instead of pausing the entire tree
-		// ProcessMode = ProcessModeEnum.WhenPaused;
-		// GetTree().Paused = true;
-
-		GlobalScript.Instance.InInventory = true;
     }
 
     public async void Close()

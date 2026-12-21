@@ -19,7 +19,7 @@ public partial class MainMenu : Control
     private void OnContinuePressed()
     {
         GlobalScript.Instance.LoadGame();
-        _sceneTransition.changeScene("res://Scenes/townDay.tscn");
+        _sceneTransition.changeScene("res://Scenes/TownDay.tscn");
     }
 
     private void OnSettingsPressed()

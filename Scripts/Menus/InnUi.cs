@@ -13,7 +13,7 @@ public partial class InnUi : Control
 
 	public void OnLeavePressed()
 	{
-		sceneTransition.changeScene("res://Scenes/town.tscn");
+		sceneTransition.changeScene("res://Scenes/Town.tscn");
 	}
 	
 	public void OnNextDayPressed()

@@ -16,6 +16,8 @@ public partial class Scenario : Control
 
 	public void DisplayScenario(LLMService.ScenarioData scenario)
 	{
+		GlobalScript.Instance.InScenario = true;
+    	Input.MouseMode = Input.MouseModeEnum.Visible;
 		_animationPlayer.Play("Open");
 		scenarioData = scenario;
 		_narrativeLabel.Text = scenarioData.Narrative;
@@ -67,6 +69,9 @@ public partial class Scenario : Control
 		_continueButton.Disabled = true;
 		_animationPlayer.PlayBackwards("Open");
 		await ToSignal(_animationPlayer, AnimationMixer.SignalName.AnimationFinished);
+
+		GlobalScript.Instance.InScenario = false;
+    	Input.MouseMode = Input.MouseModeEnum.Captured;
 
 		if (_pendingEnemyId != null)
 			GameEvents.TriggerCombat(_pendingEnemyId);
@@ -128,5 +133,13 @@ public partial class Scenario : Control
 
 		if (!applied && effect.Type == "item_reward")
 			GameEvents.ReportRewardFailed("Your pack is full. You cannot carry any more items.");
+	}
+
+	public override void _ExitTree()
+	{
+		// Ensure that the InScenario flag is reset when the scenario is dismissed,
+		// even if the node is removed from the scene tree unexpectedly.
+		// Otherwise, every exit route needs to remember to reset the flag, which is error-prone.
+		GlobalScript.Instance.InScenario = false;
 	}
 }

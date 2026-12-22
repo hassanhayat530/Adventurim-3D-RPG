@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b8uhapw3ipa0a"]
 
-[ext_resource type="Script" uid="uid://clpovap30p3hr" path="res://Scripts/scenario/Scenario.cs" id="1_lk46d"]
+[ext_resource type="Script" uid="uid://clpovap30p3hr" path="res://Scripts/Scenario/Scenario.cs" id="1_lk46d"]
 [ext_resource type="Texture2D" uid="uid://d4j2va7fl1ega" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Updated Paper Book/Sprites/Book Desk/7.png" id="2_4d6ai"]
 [ext_resource type="FontFile" uid="uid://c7emfww7qsd0w" path="res://fonts/antiquity-print.ttf" id="3_kjwlu"]
 [ext_resource type="Texture2D" uid="uid://b7o2i0ggoqe33" path="res://addons/UI addons/Super Asset Bundle #2 - Adventure Time v1.5/Paper Pack/Sprites/Paper/2.png" id="3_rc7y5"]

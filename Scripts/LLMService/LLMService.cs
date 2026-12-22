@@ -9,6 +9,17 @@ public partial class LLMService : Node
     private const string ApiUrl = "https://api.anthropic.com/v1/messages";
     private const string Model = "claude-sonnet-4-6";
 
+    private const string ScenarioSchema = @"
+        Respond with ONLY a raw JSON object, no markdown code fences, no explanation text before or after it.
+        The JSON must exactly match this shape:
+        {
+        ""title"": ""short title of the scenario (2-4 words)"",
+        ""narrative"": ""2-4 sentences of scene description"",
+        ""choices"": [
+            {""id"": ""short_snake_case_id"", ""label"": ""short button text""}
+        ]
+        }";
+
     // --------------------------------------------- Data types ------------------------------------------------
 
     public struct ScenarioChoice
@@ -22,6 +33,7 @@ public partial class LLMService : Node
         public string Title;
         public string Narrative;
         public List<ScenarioChoice> Choices;
+        public ScenarioContext Context;
     }
 
     public struct ScenarioEffect
@@ -101,6 +113,30 @@ public partial class LLMService : Node
     }
 
     /// <summary>
+    /// Builds a scenario prompt using the ScenarioContext parameter that
+    /// contains the setting, details, tone and number of choices to
+    /// include in the generated scenario.
+    /// </summary>
+    /// <param name="ctx"> The ScenarioContext object </param>
+    /// <returns></returns>
+    private static string BuildScenarioPrompt(ScenarioContext ctx)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("You are generating a short interactive scenario for a fantasy RPG.");
+        sb.AppendLine("Setting: " + ctx.Setting);
+
+        if (!string.IsNullOrWhiteSpace(ctx.Details))
+            sb.AppendLine("Details to weave in: " + ctx.Details);
+        if (!string.IsNullOrWhiteSpace(ctx.Tone))
+            sb.AppendLine("Tone: " + ctx.Tone);
+
+        sb.AppendLine(ScenarioSchema);
+        sb.AppendLine($"Include {ctx.MinChoices} to {ctx.MaxChoices} choices, each with a distinct tone (aggressive, diplomatic, cautious, curious, etc).");
+
+        return sb.ToString();
+    }
+
+    /// <summary>
     /// Unwraps the API's envelope: the reply we want sits at content[0].text.
     /// </summary>
     private string ExtractText(string responseText)
@@ -144,25 +180,10 @@ public partial class LLMService : Node
 
     // -------------------------------------------- Scenario generation --------------------------------------------
 
-    public async Task<ScenarioData> RequestScenario()
+    public async Task<ScenarioData> RequestScenario(ScenarioContext context = null)
     {
-        string prompt = @"
-        You are generating a short interactive scenario for a fantasy RPG.
-        Setting: a tense encounter while exploring a decrepit dungeon.
-
-        Respond with ONLY a raw JSON object, no markdown code fences, no explanation text before or after it.
-        The JSON must exactly match this shape:
-        {
-        ""title"": ""short title of the scenario (2-4 words)"",
-        ""narrative"": ""2-4 sentences of scene description"",
-        ""choices"": [
-            {""id"": ""short_snake_case_id"", ""label"": ""short button text""}
-        ]
-        }
-        Include 2 to 4 choices, each with a distinct tone (aggressive, diplomatic, cautious, curious, etc).
-        ";
-
-        string cleanedText = await PostToApi(prompt, 500);
+        context ??= new ScenarioContext();  // field defaults = the generic dungeon brief
+        string cleanedText = await PostToApi(BuildScenarioPrompt(context), 500);
 
         Json scenarioJson = new();
         if (scenarioJson.Parse(cleanedText) != Error.Ok)
@@ -188,6 +209,7 @@ public partial class LLMService : Node
             });
         }
 
+        scenario.Context = context;
         return scenario;
     }
 
@@ -208,8 +230,12 @@ public partial class LLMService : Node
         You are resolving the outcome of a player's choice in a fantasy RPG scenario.
 
         Original scenario: " + originalScenario.Narrative + @"
-        Player chose: """ + chosen.Label + @"""
+        Player chose: """ + chosen.Label + @"""";
 
+        if (originalScenario.Context != null && !string.IsNullOrWhiteSpace(originalScenario.Context.Tone))
+            prompt += "\nKeep the tone: " + originalScenario.Context.Tone;
+
+        prompt += @"
         Respond with ONLY a raw JSON object, no markdown code fences, no explanation text before or after it.
         The JSON must exactly match this shape:
         {
@@ -263,39 +289,41 @@ public partial class LLMService : Node
 
     // ------------------------------------------------ Orchestration ----------------------------------------------
 
-    public async Task TriggerScenario(Node parent, string scenarioScenePath = "res://Scenes/Scenario.tscn")
+    public async Task TriggerScenario(Node parent, ScenarioContext context = null,
+                                    string scenarioScenePath = "res://Scenes/Scenario.tscn")
     {
+        context ??= new ScenarioContext();
+
         ScenarioData scenario;
         try
         {
-            scenario = await RequestScenario();
+            scenario = await RequestScenario(context);
             if (scenario.Choices.Count == 0)
                 throw new Exception("Scenario returned no choices");
         }
         catch (Exception e)
         {
             GD.PrintErr("Scenario request failed, using fallback: " + e.Message);
-            scenario = GetFallbackScenario();
+            scenario = GetFallbackScenario(context);
         }
 
         var scenarioScene = (PackedScene)ResourceLoader.Load(scenarioScenePath);
         var instance = scenarioScene.Instantiate<Scenario>();
 
-        // Must be in the tree before DisplayScenario touches the AnimationPlayer.
+        // Must be in the tree before DisplayScenario uses the AnimationPlayer.
         parent.AddChild(instance);
         instance.DisplayScenario(scenario);
     }
 
-    public ScenarioData GetFallbackScenario()
+    public ScenarioData GetFallbackScenario(ScenarioContext context = null)
     {
+        context ??= new ScenarioContext();
         return new ScenarioData
         {
-            Title = "An Empty Passage",
-            Narrative = "The corridor ahead is still. Dust hangs in the air, and nothing stirs in the dark.",
-            Choices = new List<ScenarioChoice>
-            {
-                new() { Id = "continue", Label = "Press on" }
-            }
+            Title = context.FallbackTitle,
+            Narrative = context.FallbackNarrative,
+            Context = context,
+            Choices = new List<ScenarioChoice> { new() { Id = "continue", Label = "Press on" } }
         };
     }
 } 

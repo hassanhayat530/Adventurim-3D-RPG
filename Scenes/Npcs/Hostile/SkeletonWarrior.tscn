@@ -7345,6 +7345,7 @@ root_task = SubResource("BTDynamicSelector_fair5")
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_fea84"]
 
 [node name="SkeletonWarrior" type="CharacterBody3D" unique_id=1766727357 node_paths=PackedStringArray("_navigationAgent", "_repathTimer")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, 0, 0)
 script = ExtResource("1_u4vik")
 _navigationAgent = NodePath("NavigationAgent3D")
 _repathTimer = NodePath("Timer")

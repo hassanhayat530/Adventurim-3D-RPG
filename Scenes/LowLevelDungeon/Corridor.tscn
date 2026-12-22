@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cek8qq7dooal3" path="res://addons/PSX Medieval Fantasy Pack/Medieval/Medieval_Dracula_Assets_Obelisk_1_Var_2.png" id="10_3luf3"]
 [ext_resource type="PackedScene" uid="uid://bk0qrlw8gqsim" path="res://Scenes/prefabs/Torch.tscn" id="10_5w5hj"]
 [ext_resource type="Script" uid="uid://bqruxo7fserb6" path="res://Scripts/Scenario/ScenarioTrigger.cs" id="15_3rdm8"]
+[ext_resource type="Resource" uid="uid://fye5bmm8gxrd" path="res://Resources/ScenarioContexts/DungeonCorridor.tres" id="16_0sqoc"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_tglje"]
 _surfaces = [{
@@ -237,7 +238,7 @@ metallic = 1.0
 [sub_resource type="BoxShape3D" id="BoxShape3D_jlws2"]
 size = Vector3(8.970306, 8.909424, 7.8311157)
 
-[node name="Corridor" type="Node3D" unique_id=1159502515]
+[node name="Corridor2" type="Node3D" unique_id=1159502515]
 script = ExtResource("1_pdogq")
 metadata/_custom_type_script = "uid://cv88w2gvhtj6d"
 
@@ -440,9 +441,20 @@ mesh = SubResource("ArrayMesh_4ldlt")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_sswfy")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1484453716]
-script = ExtResource("15_3rdm8")
+[node name="ScenarioSlot" type="Node3D" parent="." unique_id=928859315]
+script = ExtResource("7_0sqoc")
+FillChance = 0.1
+DecideOnReady = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=964934558]
+[node name="Node3D" type="Node3D" parent="ScenarioSlot" unique_id=566546652]
+script = ExtResource("9_652eb")
+Weight = 100.0
+
+[node name="Area3D" type="Area3D" parent="ScenarioSlot/Node3D" unique_id=1484453716]
+collision_mask = 2
+script = ExtResource("15_3rdm8")
+_context = ExtResource("16_0sqoc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ScenarioSlot/Node3D/Area3D" unique_id=964934558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36732483, 0.018632174, -0.106414795)
 shape = SubResource("BoxShape3D_jlws2")

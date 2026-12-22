@@ -18,4 +18,6 @@ public partial class EnemyDatabase : Resource
         foreach (string key in Enemies.Keys) ids.Add(key);
         return ids;
     }
+
+    public bool Has(string id) => id != null && Enemies.ContainsKey(id);
 }

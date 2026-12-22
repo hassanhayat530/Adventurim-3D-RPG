@@ -18,4 +18,6 @@ public partial class ItemDatabase : Resource
         foreach (string key in Items.Keys) ids.Add(key);
         return ids;
     }
+
+    public bool Has(string id) => id != null && Items.ContainsKey(id);
 }

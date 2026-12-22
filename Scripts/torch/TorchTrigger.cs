@@ -16,7 +16,6 @@ public partial class TorchTrigger : MeshInstance3D
 
     private void OnBodyEntered(Node3D body)
     {
-		GD.Print($"Entered: {body.Name}");
 		if (body is not CharacterBody3D) return;
         _vfx.Visible = true;
     }

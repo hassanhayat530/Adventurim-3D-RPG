@@ -20,6 +20,8 @@ public partial class LLMService : Node
         ]
         }";
 
+    [Export] public bool StrictEffects { get; set; } = false;
+
     // --------------------------------------------- Data types ------------------------------------------------
 
     public struct ScenarioChoice
@@ -136,6 +138,54 @@ public partial class LLMService : Node
         return sb.ToString();
     }
 
+
+    /// <summary>
+    /// Builds the resolution prompt. Effect types are offered only when the matching
+    /// database has content, so the model is never asked to pick an id from an empty list.
+    /// </summary>
+    private static string BuildResolutionPrompt(ScenarioData originalScenario, ScenarioChoice chosen)
+    {
+        // Giving the model the real ids keeps it picking from actual game content
+        // instead of inventing some. ApplyEffect still validates whatever comes back.
+        var itemIds = GlobalScript.Instance.ItemDatabase?.KnownIds() ?? new Godot.Collections.Array<string>();
+        var enemyIds = GlobalScript.Instance.EnemyDatabase?.KnownIds() ?? new Godot.Collections.Array<string>();
+
+        var allowedTypes = new List<string> { "neutral", "stat_penalty", "stat_reward" };
+        if (enemyIds.Count > 0) allowedTypes.Add("combat");
+        if (itemIds.Count > 0) allowedTypes.Add("item_reward");
+
+        var sb = new StringBuilder();
+        sb.AppendLine("You are resolving the outcome of a player's choice in a fantasy RPG scenario.");
+        sb.AppendLine();
+        sb.AppendLine("Original scenario: " + originalScenario.Narrative);
+        sb.AppendLine("Player chose: \"" + chosen.Label + "\"");
+
+        if (originalScenario.Context != null && !string.IsNullOrWhiteSpace(originalScenario.Context.Tone))
+            sb.AppendLine("Keep the tone: " + originalScenario.Context.Tone);
+
+        sb.AppendLine();
+        sb.AppendLine("Respond with ONLY a raw JSON object, no markdown code fences, no explanation text before or after it.");
+        sb.AppendLine("The JSON must exactly match this shape:");
+        sb.AppendLine("{");
+        sb.AppendLine(@"  ""resolution_text"": ""1-2 sentences describing what happens as a result"",");
+        sb.AppendLine(@"  ""effect"": {");
+        sb.AppendLine($@"    ""type"": ""one of: {string.Join(", ", allowedTypes)}"",");
+
+        if (enemyIds.Count > 0)
+            sb.AppendLine($@"    ""enemy_id"": ""if type is combat, EXACTLY one of: {string.Join(", ", enemyIds)}. Otherwise null"",");
+        if (itemIds.Count > 0)
+            sb.AppendLine($@"    ""item_id"": ""if type is item_reward, EXACTLY one of: {string.Join(", ", itemIds)}. Otherwise null"",");
+
+        sb.AppendLine(@"    ""stat"": ""if type is stat_penalty or stat_reward, EXACTLY one of: Constitution, Strength, Dexterity, Intelligence, Charisma, Speed. Otherwise null"",");
+        sb.AppendLine(@"    ""amount"": ""an integer from 1 to 5 if type is a stat change, otherwise 0"",");
+        sb.AppendLine(@"    ""duration_seconds"": ""how long the stat change lasts, an integer from 30 to 300"",");
+        sb.AppendLine(@"    ""effect_name"": ""a short display name for a temporary effect, e.g. 'Bruised Shoulder'. Null otherwise""");
+        sb.AppendLine("  }");
+        sb.AppendLine("}");
+
+        return sb.ToString();
+    }
+
     /// <summary>
     /// Unwraps the API's envelope: the reply we want sits at content[0].text.
     /// </summary>
@@ -180,6 +230,29 @@ public partial class LLMService : Node
 
     // -------------------------------------------- Scenario generation --------------------------------------------
 
+    public override void _Ready()
+    {
+        if (!OS.HasFeature("debug")) return;
+        CallDeferred(nameof(ValidateDatabases));
+    }
+
+    private void ValidateDatabases()
+    {
+        if (GlobalScript.Instance == null)
+        {
+            GD.PushWarning("GlobalScript autoload not found - cannot validate scenario databases.");
+            return;
+        }
+
+        EnemyDatabase enemies = GlobalScript.Instance.EnemyDatabase;
+        ItemDatabase items = GlobalScript.Instance.ItemDatabase;
+
+        if (enemies == null || enemies.KnownIds().Count == 0)
+            GD.PushWarning("EnemyDatabase is empty or unassigned - scenarios will never offer combat.");
+        if (items == null || items.KnownIds().Count == 0)
+            GD.PushWarning("ItemDatabase is empty or unassigned - scenarios will never offer item rewards.");
+    }
+
     public async Task<ScenarioData> RequestScenario(ScenarioContext context = null)
     {
         context ??= new ScenarioContext();  // field defaults = the generic dungeon brief
@@ -221,37 +294,10 @@ public partial class LLMService : Node
         if (chosen.Label == null)
             throw new Exception("Unknown choice id: " + chosenChoiceId);
 
-        // Giving the model the real ids keeps it picking from actual game content
-        // instead of inventing some. ApplyEffect still validates whatever comes back.
-        string itemIds = string.Join(", ", GlobalScript.Instance.ItemDatabase.KnownIds());
-        string enemyIds = string.Join(", ", GlobalScript.Instance.EnemyDatabase.KnownIds());
+        // --- Build Prompt ---
+        string prompt = BuildResolutionPrompt(originalScenario, chosen);
 
-        string prompt = @"
-        You are resolving the outcome of a player's choice in a fantasy RPG scenario.
-
-        Original scenario: " + originalScenario.Narrative + @"
-        Player chose: """ + chosen.Label + @"""";
-
-        if (originalScenario.Context != null && !string.IsNullOrWhiteSpace(originalScenario.Context.Tone))
-            prompt += "\nKeep the tone: " + originalScenario.Context.Tone;
-
-        prompt += @"
-        Respond with ONLY a raw JSON object, no markdown code fences, no explanation text before or after it.
-        The JSON must exactly match this shape:
-        {
-          ""resolution_text"": ""1-2 sentences describing what happens as a result"",
-          ""effect"": {
-            ""type"": ""one of: combat, item_reward, stat_penalty, stat_reward, neutral"",
-            ""enemy_id"": ""if type is combat, EXACTLY one of: " + enemyIds + @". Otherwise null"",
-            ""item_id"": ""if type is item_reward, EXACTLY one of: " + itemIds + @". Otherwise null"",
-            ""stat"": ""if type is stat_penalty or stat_reward, EXACTLY one of: Constitution, Strength, Dexterity, Intelligence, Charisma, Speed. Otherwise null"",
-            ""amount"": ""an integer from 1 to 5 if type is a stat change, otherwise 0"",
-            ""duration_seconds"": ""how long the stat change lasts, an integer from 30 to 300"",
-            ""effect_name"": ""a short display name for a temporary effect, e.g. 'Bruised Shoulder'. Null otherwise""
-          }
-        }
-        ";
-
+        // --- Parse JSON ---
         string cleanedText = await PostToApi(prompt, 500);
 
         Json resolutionJson = new();
@@ -262,7 +308,8 @@ public partial class LLMService : Node
         Godot.Collections.Dictionary resolutionDict = resolutionJson.Data.AsGodotDictionary();
         Godot.Collections.Dictionary effectDict = resolutionDict["effect"].AsGodotDictionary();
 
-        return new ScenarioResolution
+        // --- Build Resolution ---
+        var resolution = new ScenarioResolution
         {
             ResolutionText = resolutionDict["resolution_text"].AsString(),
             Effect = new ScenarioEffect
@@ -276,6 +323,25 @@ public partial class LLMService : Node
                 EffectName = AsStringOrNull(effectDict["effect_name"])
             }
         };
+
+        // --- Debug Resolution ---
+        string problem = DescribeEffectProblem(resolution.Effect);
+        if (problem != null)
+        {
+            string report = $"Scenario effect rejected: {problem}"
+                + $"\n  Scenario: {originalScenario.Title}"
+                + $"\n  Choice: {chosen.Label}"
+                + $"\n  Raw response: {cleanedText}";
+
+            if (StrictEffects)
+                throw new Exception(report);
+
+            GD.PushError(report);
+            resolution.Effect = new ScenarioEffect { Type = "neutral" };
+        }
+
+        // --- Finally Return ---
+        return resolution;
     }
 
     /// <summary>
@@ -285,6 +351,43 @@ public partial class LLMService : Node
     private static string AsStringOrNull(Variant value)
     {
         return value.VariantType == Variant.Type.Nil ? null : value.AsString();
+    }
+
+    /// Returns null when the effect is usable, otherwise what's wrong with it.
+    private static string DescribeEffectProblem(ScenarioEffect effect)
+    {
+        switch (effect.Type)
+        {
+            case "combat":
+                if (string.IsNullOrEmpty(effect.EnemyId))
+                    return "type is combat but enemy_id is empty";
+                if (GlobalScript.Instance.EnemyDatabase == null)
+                    return "EnemyDatabase is unassigned on GlobalScript";
+                if (!GlobalScript.Instance.EnemyDatabase.Has(effect.EnemyId))
+                    return $"enemy_id '{effect.EnemyId}' is not in EnemyDatabase";
+                return null;
+
+            case "item_reward":
+                if (string.IsNullOrEmpty(effect.ItemId))
+                    return "type is item_reward but item_id is empty";
+                if (GlobalScript.Instance.ItemDatabase == null)
+                    return "ItemDatabase is unassigned on GlobalScript";
+                if (!GlobalScript.Instance.ItemDatabase.Has(effect.ItemId))
+                    return $"item_id '{effect.ItemId}' is not in ItemDatabase";
+                return null;
+
+            case "stat_penalty":
+            case "stat_reward":
+                if (!Enum.TryParse<Attribute>(effect.Stat, true, out _))
+                    return $"stat '{effect.Stat}' is not a known attribute";
+                return null;
+
+            case "neutral":
+                return null;
+
+            default:
+                return $"unknown effect type '{effect.Type}'";
+        }
     }
 
     // ------------------------------------------------ Orchestration ----------------------------------------------
@@ -310,8 +413,14 @@ public partial class LLMService : Node
         var scenarioScene = (PackedScene)ResourceLoader.Load(scenarioScenePath);
         var instance = scenarioScene.Instantiate<Scenario>();
 
+        // Own CanvasLayer so the UI draws above the player's post-process shader layers (layer 1)
+        // but below SceneTransition (layer 126).
+        var layer = new CanvasLayer { Layer = 10 };
+        parent.AddChild(layer);
+
         // Must be in the tree before DisplayScenario uses the AnimationPlayer.
-        parent.AddChild(instance);
+        layer.AddChild(instance);
+        instance.TreeExited += layer.QueueFree;  // remove the layer when Scenario frees itself
         instance.DisplayScenario(scenario);
     }
 

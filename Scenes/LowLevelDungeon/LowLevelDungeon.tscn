@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dt2xewpf0oby3"]
 
 [ext_resource type="Script" uid="uid://b58trooshwx55" path="res://Scripts/Dungeon/EnemySpawner.cs" id="1_fol5e"]
+[ext_resource type="Script" path="res://Scripts/Dungeon/DungeonNavigationBaker.cs" id="2_navbk"]
 [ext_resource type="Script" uid="uid://blihyeeyrwkjx" path="res://addons/SimpleDungeons/DungeonGenerator3D.gd" id="1_rx1ui"]
 [ext_resource type="PackedScene" uid="uid://bicoj8112x1ra" path="res://addons/SimpleDungeons/sample_dungeons/lowpoly_kit_1_rooms/trap_room.tscn" id="5_3hm3p"]
 [ext_resource type="PackedScene" uid="uid://yu4d2h145dsj" path="res://Scenes/LowLevelDungeon/StairRoom.tscn" id="7_mj81p"]
@@ -50,11 +51,14 @@ ambient_light_source = 2
 ambient_light_color = Color(0.30888984, 0.13665292, 0.04340277, 1)
 glow_enabled = true
 
-[node name="Node3D" type="Node3D" unique_id=971322612]
+[node name="Node3D" type="Node3D" unique_id=971322612 node_paths=PackedStringArray("_navigation")]
 script = ExtResource("1_fol5e")
+_navigation = NodePath("NavigationRegion3D")
 
-[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=715632901]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=715632901 node_paths=PackedStringArray("_dungeonGenerator")]
 navigation_mesh = SubResource("NavigationMesh_jlws2")
+script = ExtResource("2_navbk")
+_dungeonGenerator = NodePath("DungeonGenerator3D")
 
 [node name="DungeonGenerator3D" type="Node3D" parent="NavigationRegion3D" unique_id=416602249]
 script = ExtResource("1_rx1ui")

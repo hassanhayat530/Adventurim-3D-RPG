@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ClassDefinition" format=3 uid="uid://cr3xcoquap73f"]
 
 [ext_resource type="Texture2D" uid="uid://mvn7k431n6j" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_13.png" id="1_16v6c"]
-[ext_resource type="Script" uid="uid://0rte22mivg4y" path="res://Scripts/Player/ClassDefinition.cs" id="1_vhngm"]
+[ext_resource type="Script" uid="uid://0rte22mivg4y" path="res://Scripts/Actors/Player/ClassDefinition.cs" id="1_vhngm"]
 [ext_resource type="Texture2D" uid="uid://q4g5tf7hy6c3" path="res://addons/UI addons/33 Portraits 1/Icons/Icon_33_14.png" id="1_x3xuq"]
 
 [resource]

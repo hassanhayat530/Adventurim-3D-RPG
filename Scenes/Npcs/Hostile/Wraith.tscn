@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://ctoohv8y41d1t"]
 
-[ext_resource type="Script" uid="uid://rwxtbuykaisc" path="res://Scripts/Npcs/Hostile/HostileMovement.cs" id="1_nyl2a"]
-[ext_resource type="Script" uid="uid://blnxcx70pi1ww" path="res://Scripts/Npcs/Hostile/Senses.cs" id="2_qd1qs"]
-[ext_resource type="Script" uid="uid://crvc17ump71sq" path="res://Scripts/Npcs/Hostile/Animator.cs" id="3_3t4tt"]
+[ext_resource type="Script" uid="uid://rwxtbuykaisc" path="res://Scripts/Actors/Npcs/Hostile/HostileMovement.cs" id="1_nyl2a"]
+[ext_resource type="Script" uid="uid://blnxcx70pi1ww" path="res://Scripts/Actors/Npcs/Hostile/Senses.cs" id="2_qd1qs"]
+[ext_resource type="Script" uid="uid://crvc17ump71sq" path="res://Scripts/Actors/Npcs/Hostile/Animator.cs" id="3_3t4tt"]
 [ext_resource type="PackedScene" uid="uid://bmxo7most0x3l" path="res://addons/npcs/MOURNVEIL – The Hollow Specter/MOURNVEIL.glb" id="4_nwa53"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jlws2"]

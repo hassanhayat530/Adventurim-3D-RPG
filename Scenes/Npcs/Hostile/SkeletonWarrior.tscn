@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://by6rt7fk6yrbc"]
 
 [ext_resource type="Material" uid="uid://cmxuq6xchvlo0" path="res://addons/npcs/skeleton_warrior/Materials/Weapon_Armor.tres" id="1_ir01o"]
-[ext_resource type="Script" uid="uid://rwxtbuykaisc" path="res://Scripts/Npcs/Hostile/HostileMovement.cs" id="1_u4vik"]
-[ext_resource type="Script" uid="uid://blnxcx70pi1ww" path="res://Scripts/Npcs/Hostile/Senses.cs" id="2_k2n7y"]
+[ext_resource type="Script" uid="uid://rwxtbuykaisc" path="res://Scripts/Actors/Npcs/Hostile/HostileMovement.cs" id="1_u4vik"]
+[ext_resource type="Script" uid="uid://blnxcx70pi1ww" path="res://Scripts/Actors/Npcs/Hostile/Senses.cs" id="2_k2n7y"]
 [ext_resource type="Material" uid="uid://c1ynr604yv3ot" path="res://addons/npcs/skeleton_warrior/Materials/Skeleton_warrior_2.tres" id="2_u4vik"]
-[ext_resource type="Script" uid="uid://crvc17ump71sq" path="res://Scripts/Npcs/Hostile/Animator.cs" id="3_k2n7y"]
+[ext_resource type="Script" uid="uid://crvc17ump71sq" path="res://Scripts/Actors/Npcs/Hostile/Animator.cs" id="3_k2n7y"]
 [ext_resource type="Script" uid="uid://b07gahf82qk0j" path="res://ai/tasks/hostile/IsAlerted.cs" id="6_6eekb"]
 [ext_resource type="Script" uid="uid://dlfls0ph3k4v6" path="res://ai/tasks/hostile/ChasePlayer.cs" id="7_08hcj"]
 [ext_resource type="Script" uid="uid://cg1w0cotj7juc" path="res://ai/tasks/hostile/AlertReaction.cs" id="7_e4lpr"]

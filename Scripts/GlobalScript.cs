@@ -36,7 +36,7 @@ public partial class GlobalScript : Node
     // --------------------------------------------Methods--------------------------------------------------------------
     public override void _Ready()
     {
-        List<InventoryItem> merchantItems = GenerateItemSpawn(MerchantLowLevelSpawn, 6);
+        List<InventoryItem> merchantItems = GenerateItemSpawn(MerchantLowLevelSpawn, 4, 6);
         for (int i = 0; i < merchantItems.Count; ++i)
         {
             MerchantInventory.Insert(merchantItems[i]);
@@ -61,10 +61,11 @@ public partial class GlobalScript : Node
     }
 
     // Takes InventoryItems kept in an ItemSpawn resource and returns a list of required InventoryItems based on spawn chance of each.
-    public List<InventoryItem> GenerateItemSpawn(ItemSpawn itemSpawn, int numItems)
+    public List<InventoryItem> GenerateItemSpawn(ItemSpawn itemSpawn, int minItems, int maxItems)
     {
         List<InventoryItem> selectedItems = [];
         List<InventoryItem> availableItems = itemSpawn.items.ToList();
+        int numItems = GD.RandRange(minItems, maxItems);
 
         for (int i = 0; i < numItems; ++i)
         {

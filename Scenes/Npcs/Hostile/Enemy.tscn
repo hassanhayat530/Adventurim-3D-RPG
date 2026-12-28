@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://wytge2ia1hgi"]
 
-[ext_resource type="Script" uid="uid://rwxtbuykaisc" path="res://Scripts/Npcs/Hostile/HostileMovement.cs" id="1_6xdet"]
-[ext_resource type="Script" uid="uid://blnxcx70pi1ww" path="res://Scripts/Npcs/Hostile/Senses.cs" id="2_0xr0c"]
-[ext_resource type="Script" uid="uid://crvc17ump71sq" path="res://Scripts/Npcs/Hostile/Animator.cs" id="3_f27n2"]
+[ext_resource type="Script" uid="uid://rwxtbuykaisc" path="res://Scripts/Actors/Npcs/Hostile/HostileMovement.cs" id="1_6xdet"]
+[ext_resource type="Script" uid="uid://blnxcx70pi1ww" path="res://Scripts/Actors/Npcs/Hostile/Senses.cs" id="2_0xr0c"]
+[ext_resource type="Script" uid="uid://crvc17ump71sq" path="res://Scripts/Actors/Npcs/Hostile/Animator.cs" id="3_f27n2"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_asx1q"]
 radius = 6.5356445

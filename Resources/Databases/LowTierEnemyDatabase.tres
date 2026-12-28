@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dwtom6dx0gr36" path="res://Scripts/Database/EnemyDatabase.cs" id="1_4y518"]
 [ext_resource type="PackedScene" uid="uid://bqae7g5gqvqlp" path="res://Scenes/Npcs/Hostile/SkeletonEnemy.tscn" id="1_ql7al"]
+[ext_resource type="PackedScene" uid="uid://psc2akuj5lff" path="res://Scenes/Npcs/Hostile/WraithEnemy.tscn" id="2_tgke4"]
 
 [resource]
 script = ExtResource("1_4y518")
 Enemies = Dictionary[String, PackedScene]({
-"skeleton_enemy": ExtResource("1_ql7al")
+"skeleton_enemy": ExtResource("1_ql7al"),
+"wraith_enemy": ExtResource("2_tgke4")
 })
 metadata/_custom_type_script = "uid://dwtom6dx0gr36"

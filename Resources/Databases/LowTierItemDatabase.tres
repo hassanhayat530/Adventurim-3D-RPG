@@ -13,22 +13,24 @@
 [ext_resource type="Resource" uid="uid://cb3khummqslfw" path="res://Resources/Inventory/Items/Consumables/ManaPotions/SmallManaPotion.tres" id="11_ll4bg"]
 [ext_resource type="Resource" uid="uid://cwnkpv2khddvl" path="res://Resources/Inventory/Items/Weapons/Daggers/IronDagger.tres" id="12_fjs3w"]
 [ext_resource type="Resource" uid="uid://7rfismmurs7k" path="res://Resources/Inventory/Items/Weapons/Swords/IronSword.tres" id="13_c15rq"]
+[ext_resource type="Resource" uid="uid://c8talepl2m2fl" path="res://Resources/Inventory/Items/Weapons/Wands/WoodenWand.tres" id="14_ejjqi"]
 [ext_resource type="Script" uid="uid://cw263heiq0aac" path="res://Scripts/Database/ItemDatabase.cs" id="14_qxwxi"]
 
 [resource]
 script = ExtResource("14_qxwxi")
 Items = Dictionary[String, ExtResource("1_8v57l")]({
-"0": ExtResource("2_ejjqi"),
-"1": ExtResource("3_a8a07"),
-"10": ExtResource("12_fjs3w"),
-"11": ExtResource("13_c15rq"),
-"2": ExtResource("4_w4vnk"),
-"3": ExtResource("5_dx5tn"),
-"4": ExtResource("6_p10my"),
-"5": ExtResource("7_a070s"),
-"6": ExtResource("8_r64ef"),
-"7": ExtResource("9_h3ygj"),
-"8": ExtResource("10_ewv7m"),
-"9": ExtResource("11_ll4bg")
+"iron_cuirass": ExtResource("2_ejjqi"),
+"iron_dagger": ExtResource("12_fjs3w"),
+"iron_gauntlets": ExtResource("3_a8a07"),
+"iron_helmet": ExtResource("4_w4vnk"),
+"iron_legs": ExtResource("5_dx5tn"),
+"iron_sword": ExtResource("13_c15rq"),
+"leather_cuirass": ExtResource("6_p10my"),
+"leather_gauntlets": ExtResource("7_a070s"),
+"leather_hood": ExtResource("8_r64ef"),
+"leather_legs": ExtResource("9_h3ygj"),
+"small_healing_potion": ExtResource("10_ewv7m"),
+"small_mana_potion": ExtResource("11_ll4bg"),
+"wooden_wand": ExtResource("14_ejjqi")
 })
 metadata/_custom_type_script = "uid://cw263heiq0aac"

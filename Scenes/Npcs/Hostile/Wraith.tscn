@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ctoohv8y41d1t"]
+
+[ext_resource type="Script" uid="uid://rwxtbuykaisc" path="res://Scripts/Npcs/Hostile/HostileMovement.cs" id="1_nyl2a"]
+[ext_resource type="Script" uid="uid://blnxcx70pi1ww" path="res://Scripts/Npcs/Hostile/Senses.cs" id="2_qd1qs"]
+[ext_resource type="Script" uid="uid://crvc17ump71sq" path="res://Scripts/Npcs/Hostile/Animator.cs" id="3_3t4tt"]
+[ext_resource type="PackedScene" uid="uid://bmxo7most0x3l" path="res://addons/npcs/MOURNVEIL – The Hollow Specter/MOURNVEIL.glb" id="4_nwa53"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jlws2"]
+radius = 0.35302734
+height = 1.4376831
+
+[sub_resource type="BlackboardPlan" id="BlackboardPlan_aosfa"]
+
+[node name="Wraith" type="CharacterBody3D" unique_id=571144247]
+script = ExtResource("1_nyl2a")
+
+[node name="Senses" type="Node" parent="." unique_id=1531804244]
+script = ExtResource("2_qd1qs")
+
+[node name="Animator" type="Node" parent="." unique_id=129870987]
+script = ExtResource("3_3t4tt")
+
+[node name="Model" parent="." unique_id=51607407 instance=ExtResource("4_nwa53")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=131647380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7840271, -0.13886261)
+shape = SubResource("CapsuleShape3D_jlws2")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=140247988]
+
+[node name="Timer" type="Timer" parent="." unique_id=580631572]
+
+[node name="BTPlayer" type="BTPlayer" parent="." unique_id=801262944]
+blackboard_plan = SubResource("BlackboardPlan_aosfa")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1794926650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9264592, 0.11783615)

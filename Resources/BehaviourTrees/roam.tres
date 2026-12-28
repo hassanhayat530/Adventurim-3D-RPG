@@ -1,0 +1,20 @@
+[gd_resource type="BehaviorTree" format=3 uid="uid://becq5p2urnlm2"]
+
+[ext_resource type="Script" uid="uid://cw6iabgbfbtjq" path="res://ai/tasks/hostile/PickRoamPoint.cs" id="1_8f8ti"]
+[ext_resource type="Script" uid="uid://cl2yr5wrx3ado" path="res://ai/tasks/hostile/MoveToPoint.cs" id="2_ujek6"]
+
+[sub_resource type="BTAction" id="BTAction_50ns3"]
+script = ExtResource("1_8f8ti")
+
+[sub_resource type="BTAction" id="BTAction_44jol"]
+script = ExtResource("2_ujek6")
+
+[sub_resource type="BTRandomWait" id="BTRandomWait_2ifwc"]
+min_duration = 2.0
+max_duration = 5.0
+
+[sub_resource type="BTSequence" id="BTSequence_llx0p"]
+children = [SubResource("BTAction_50ns3"), SubResource("BTAction_44jol"), SubResource("BTRandomWait_2ifwc")]
+
+[resource]
+root_task = SubResource("BTSequence_llx0p")

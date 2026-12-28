@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cahk0ote60bri"]
+
+[ext_resource type="Script" uid="uid://bprlkykwat8pn" path="res://Scripts/Projectile/Projectile.cs" id="1_yd5xg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jlws2"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_jwrrt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ornm"]
+albedo_color = Color(0.748448, 0.016318923, 2.8878452e-07, 1)
+
+[node name="Area3D" type="Area3D" unique_id=1710253317]
+collision_mask = 3
+script = ExtResource("1_yd5xg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=869972462]
+shape = SubResource("SphereShape3D_jlws2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1568633545]
+mesh = SubResource("SphereMesh_jwrrt")
+surface_material_override/0 = SubResource("StandardMaterial3D_4ornm")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=559438593]
+light_color = Color(0.6313726, 0.30980393, 0.13725491, 1)

@@ -25,8 +25,8 @@
 [ext_resource type="Texture2D" uid="uid://c1uhkni3t3v0c" path="res://addons/PSX Medieval Fantasy Pack/Medieval/Medieval_Dracula_Assets_Long_Carpet_Base_color.png" id="23_sf0n3"]
 [ext_resource type="Texture2D" uid="uid://csa4vnw3tgv1b" path="res://addons/PSX Medieval Fantasy Pack/Medieval/Medieval_Dracula_Assets_Painting_1_Base_color.png" id="24_tx5wo"]
 [ext_resource type="Texture2D" uid="uid://dupxk3uixema6" path="res://addons/PSX Medieval Fantasy Pack/Medieval/Textures/Painting_1_Base_color.png" id="25_k8cgy"]
-[ext_resource type="PackedScene" uid="uid://by6rt7fk6yrbc" path="res://Scenes/Npcs/Hostile/SkeletonWarrior.tscn" id="26_jbapy"]
 [ext_resource type="PackedScene" uid="uid://f6kx848g5bco" path="res://addons/FPSController/FPSController.tscn" id="27_jbapy"]
+[ext_resource type="PackedScene" uid="uid://psc2akuj5lff" path="res://Scenes/Npcs/Hostile/WraithEnemy.tscn" id="27_uuan7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jbapy"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -1578,10 +1578,10 @@ mesh = SubResource("ArrayMesh_epad5")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_jjlp7")
 
-[node name="SkeletonWarrior" parent="." unique_id=1766727357 instance=ExtResource("26_jbapy")]
-transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, 0, -4.298562, 5.1107435)
-
 [node name="CharacterBody3D" parent="." unique_id=1748321566 instance=ExtResource("27_jbapy")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -6.4302025)
 debug_mode = true
 lightOn = true
+
+[node name="WraithEnemy" parent="." unique_id=941078371 instance=ExtResource("27_uuan7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.145895, 4.727481)

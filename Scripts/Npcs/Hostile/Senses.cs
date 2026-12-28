@@ -6,19 +6,24 @@ public partial class Senses : Node
     [Export] private Area3D _detectionArea;
     [Export] public float ViewAngle = 100f;
     [Export] public float LoseDistance = 20f;
+    [Export] private Node3D _eyes;
     [Export(PropertyHint.Layers3DPhysics)] public uint SightBlockMask = 1;
 
     public Node3D Player { get; private set; }
+    public Node3D AimPoint { get; private set; }
     public bool IsAlerted { get; private set; }
+    public bool HasLineOfSight() => CanSeePlayer();
 
     public override void _Ready()
     {
+        if (_eyes == null) GD.PushError($"{_body.Name}: assign the Eyes marker on Senses");
+
         _detectionArea.BodyEntered += b => 
         { 
             if (b.IsInGroup("player"))
             {
                 Player = b;
-                GD.Print($"Obtained player node: {Player.Name}");
+                AimPoint = b.GetNode<Node3D>("AimPoint");
             } 
         };
         _detectionArea.BodyExited += b =>
@@ -44,10 +49,8 @@ public partial class Senses : Node
     {
         if (Player == null) return false;
 
-		// Setting points. Global Position is usually at the body's feet.
-		// So lift point 1 to skeleton's eye level and point 2 to player's chest level.
-        Vector3 eye = _body.GlobalPosition + Vector3.Up * 1.5f;
-        Vector3 chest = Player.GlobalPosition + Vector3.Up * 1.0f;
+        Vector3 eye = _eyes.GlobalPosition;       // eyes of the npc
+        Vector3 chest = AimPoint.GlobalPosition;  // chest of the player 
 
         // Field-of-view check (model faces +Z)
 		// Get vector pointing from skeleton to player and then flatten it

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ScenarioContext" format=3 uid="uid://fye5bmm8gxrd"]
+
+[ext_resource type="Script" uid="uid://ccly8mv7pkw2b" path="res://Scripts/Scenario/ScenarioContext.cs" id="1_5namw"]
+
+[resource]
+script = ExtResource("1_5namw")
+Setting = "a tense encounter while exploring a decrepit dungeon corridor/hall"
+Details = "Dimly lit, abandoned, necromancy"
+metadata/_custom_type_script = "uid://ccly8mv7pkw2b"

@@ -7,6 +7,8 @@ public partial class HostileMovement : CharacterBody3D
     [Export] public float TurnSpeed = 8.0f;
     [Export] private Timer _repathTimer;
     [Export] public Node3D Target;
+    [Export] public bool UseGravity = true;
+    [Export] public bool FaceMovement = true;   // false: the AI controls facing
 
     private bool _hasTarget;
     private float _stuckTime;
@@ -44,6 +46,23 @@ public partial class HostileMovement : CharacterBody3D
         Rotation = new Vector3(Rotation.X, yaw, Rotation.Z);
     }
 
+
+    // Retreat: pick a point directly away from 'from'. False when cornered.
+    public bool MoveAwayFrom(Vector3 from, float distance)
+    {
+        Vector3 dir = GlobalPosition - from;
+        dir.Y = 0;
+        if (dir.LengthSquared() < 0.001f) dir = GlobalBasis.Z;
+        dir = dir.Normalized();
+
+        Rid map = GetWorld3D().NavigationMap;
+        Vector3 point = NavigationServer3D.MapGetClosestPoint(map, GlobalPosition + dir * distance);
+
+        if (point.DistanceTo(GlobalPosition) < 0.5f) return false;   // nowhere to go
+        SetTarget(point);
+        return true;
+    }
+
     public void Stop()
     {
         _hasTarget = false;
@@ -66,12 +85,15 @@ public partial class HostileMovement : CharacterBody3D
             velocity.X = dir.X * Speed;
             velocity.Z = dir.Z * Speed;
 
-            if (dir != Vector3.Zero)
+            if (dir != Vector3.Zero && FaceMovement)
             {
                 float targetYaw = Mathf.Atan2(dir.X, dir.Z);
                 float yaw = Mathf.LerpAngle(Rotation.Y, targetYaw, TurnSpeed * dt);
                 Rotation = new Vector3(Rotation.X, yaw, Rotation.Z);
             }
+
+            if (UseGravity && !IsOnFloor())
+                velocity += GetGravity() * dt;
         }
         else
         {

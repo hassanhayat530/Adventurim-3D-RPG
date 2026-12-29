@@ -148,7 +148,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_jlws2")
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_1c52p")
 
-[node name="PanelContainer" type="PanelContainer" parent="LevelContainer/LevelBar" unique_id=1344529057]
+[node name="PanelContainer" type="Panel" parent="LevelContainer/LevelBar" unique_id=1344529057]
 show_behind_parent = true
 layout_mode = 0
 offset_left = 16.0
@@ -158,7 +158,12 @@ offset_bottom = 74.4
 theme_override_styles/panel = SubResource("StyleBoxEmpty_bcpqx")
 
 [node name="experience" type="Panel" parent="LevelContainer/LevelBar/PanelContainer" unique_id=319117930]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_85qcq")
 
 [node name="Mana" type="Panel" parent="." unique_id=1380994038]

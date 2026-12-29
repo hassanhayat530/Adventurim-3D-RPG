@@ -33,6 +33,7 @@ public partial class FPSUI : Control
         var global = GlobalScript.Instance;
         global.Player.Health.ValueChanged += OnHealthChanged;
         global.Player.Mana.ValueChanged += OnManaChanged;
+        global.Player.XPChanged += UpdateExperienceBar;
         global.GameLoaded += OnGameLoaded;
 
         // Draw the initial state: signals only fire on future changes.
@@ -49,6 +50,7 @@ public partial class FPSUI : Control
         if (global == null) return;
         global.Player.Health.ValueChanged -= OnHealthChanged;
         global.Player.Mana.ValueChanged -= OnManaChanged;
+        global.Player.XPChanged -= UpdateExperienceBar;
         global.GameLoaded -= OnGameLoaded;
     }
 

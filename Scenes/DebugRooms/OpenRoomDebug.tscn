@@ -1583,5 +1583,6 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -6.4302025)
 debug_mode = true
 lightOn = true
 
-[node name="WraithEnemy" parent="." unique_id=941078371 instance=ExtResource("27_uuan7")]
+[node name="WraithEnemyDebugDamage" parent="." unique_id=941078371 instance=ExtResource("27_uuan7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.145895, 4.727481)
+TakesDebugDamage = true

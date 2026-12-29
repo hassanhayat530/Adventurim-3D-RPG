@@ -6,9 +6,13 @@ public partial class HostileMovement : CharacterBody3D
     [Export] public float Speed = 5.0f;
     [Export] public float TurnSpeed = 8.0f;
     [Export] private Timer _repathTimer;
+    [Export] private BTPlayer _btPlayer;
+    [Export] private CollisionShape3D collider;
+    [Export] private CombatantComponent _combComp;
     [Export] public Node3D Target;
     [Export] public bool UseGravity = true;
     [Export] public bool FaceMovement = true;   // false: the AI controls facing
+    [Export] public bool TakesDebugDamage = false;
 
     private bool _hasTarget;
     private float _stuckTime;
@@ -19,6 +23,9 @@ public partial class HostileMovement : CharacterBody3D
 
     public override void _Ready()
     {
+        _combComp.TakesDebugDamage = TakesDebugDamage;
+        _combComp.Died += OnDeath;
+
         _repathTimer.Timeout += OnRepathTimeout;
     }
 
@@ -120,5 +127,14 @@ public partial class HostileMovement : CharacterBody3D
                 Result = MoveResult.Stuck;
             }
         }
+    }
+
+    private void OnDeath()
+    {
+        Stop();
+        _btPlayer.Active = false;
+        SetPhysicsProcess(false);
+
+        GlobalScript.Instance.Player.GainXP(_combComp.Definition.XPReward);
     }
 }

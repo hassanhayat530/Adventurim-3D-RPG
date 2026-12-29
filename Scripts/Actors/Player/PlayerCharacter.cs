@@ -4,6 +4,7 @@ using Godot;
 public partial class PlayerCharacter : Combatant
 {
     [Signal] public delegate void LevelChangedEventHandler(int newLevel);
+    [Signal] public delegate void XPChangedEventHandler();
 
     [Export] public string Name { get; set; } = "Player";
     [Export] public ClassDefinition ClassDef { get; set; }
@@ -52,5 +53,6 @@ public partial class PlayerCharacter : Combatant
     {
         XP += amount;
         while (XP >= NextXPGoal) LevelUp();
+        EmitSignal(SignalName.XPChanged);
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using Godot;
 
 [GlobalClass]
@@ -7,6 +8,7 @@ public partial class CombatantComponent : Node
     [Signal] public delegate void DiedEventHandler();
 
     [Export] public EnemyDefinition Definition { get; set; }   // null for the player
+	[Export] public bool TakesDebugDamage { get; set; } = false;
 
     public Combatant Data { get; private set; }
 
@@ -38,5 +40,14 @@ public partial class CombatantComponent : Node
 		EmitSignal(SignalName.Damaged, amount);
 
 		if (Data.Health.Current <= 0) EmitSignal("Died");
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (TakesDebugDamage && @event.IsActionPressed("debug_damage"))
+		{
+			TakeDamage(10);
+			GD.Print($"{GetParent().Name}: {Data.Health.Current}");
+		}
 	}
 }

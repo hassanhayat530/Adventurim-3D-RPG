@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" format=3 uid="uid://cnut5bebaf6j4"]
+
+[ext_resource type="Script" uid="uid://blmmhnn6mq872" path="res://Scripts/Actors/Npcs/Hostile/EnemyDefinition.cs" id="1_al60q"]
+
+[resource]
+script = ExtResource("1_al60q")
+DisplayName = "Wraith"
+metadata/_custom_type_script = "uid://blmmhnn6mq872"

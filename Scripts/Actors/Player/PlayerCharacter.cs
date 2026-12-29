@@ -17,11 +17,6 @@ public partial class PlayerCharacter : Combatant
     [Export] public Texture2D Portrait { get; set; }
     [Export] public Texture2D PortraitBorder { get; set; }
 
-    public PlayerCharacter()
-    {
-        Stats.StatsChanged += RecalculateWells;
-    }
-
     public void SetClass(ClassDefinition def)
     {
         ClassDef = def;
@@ -51,14 +46,6 @@ public partial class PlayerCharacter : Combatant
         Level++;
         ClassDef?.ApplyLevelGrowth(Stats);   // wells follow via StatsChanged
         EmitSignal(SignalName.LevelChanged, Level);
-    }
-
-    private int EquipmentBonus(Attribute a)
-    {
-        int sum = 0;
-        foreach (InventoryItem item in Equipment.Slots.Values)
-            if (item != null) sum += item.BonusFor(a);
-        return sum;
     }
 
     public void GainXP(int amount)

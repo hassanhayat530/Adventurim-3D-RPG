@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 
+[GlobalClass]
 public partial class EnemyDefinition : Resource
 {
 	[Export] public string DisplayName;
@@ -15,7 +16,9 @@ public partial class EnemyDefinition : Resource
 
 	// Rewards
 	[Export] public int XPReward {get; set; } = 100;
-	[Export] public ItemSpawn LootSpawn {get; set; }
+	[Export] public ItemSpawn LootSpawn { get; set; }
+	[Export] public int MinLootItems { get; set; }
+	[Export] public int MaxLootItems { get; set; }
 
 	public void ApplyBaseStats(StatBlock stats)
     {
@@ -29,7 +32,9 @@ public partial class EnemyDefinition : Resource
 
 	public void SpawnInventory(Inventory inventory)
 	{
-		List<InventoryItem> enemyItems = GlobalScript.Instance.GenerateItemSpawn(LootSpawn, 1, 3);
+		if (LootSpawn == null) return;      // this enemy drops nothing
+
+		List<InventoryItem> enemyItems = GlobalScript.Instance.GenerateItemSpawn(LootSpawn, MinLootItems, MaxLootItems);
 
 		foreach(var item in enemyItems)
 			inventory.Insert(item);

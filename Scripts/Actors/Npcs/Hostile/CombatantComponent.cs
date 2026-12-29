@@ -19,11 +19,24 @@ public partial class CombatantComponent : Node
 		}
 
 		EnemyCharacter enemyCharacter = new();
-		enemyCharacter.FillWells();
 		Definition.ApplyBaseStats(enemyCharacter.Stats);
+		enemyCharacter.RecalculateWells();
+		enemyCharacter.FillWells();
 		Definition.SpawnInventory(enemyCharacter.Inventory);
+		Data = enemyCharacter;
 	}
-    public override void _Process(double delta) { Data.Stats.Tick(delta); }
+    public override void _Process(double delta)
+	{
+		if (!GlobalScript.Instance.InInventory) Data.Stats.Tick(delta);
+	}
 
-    public void TakeDamage(float amount) { }
+    public void TakeDamage(float amount)
+	{
+		if (!Data.IsAlive) return;
+
+		Data.Health.Reduce(amount);
+		EmitSignal(SignalName.Damaged, amount);
+
+		if (Data.Health.Current <= 0) EmitSignal("Died");
+	}
 }

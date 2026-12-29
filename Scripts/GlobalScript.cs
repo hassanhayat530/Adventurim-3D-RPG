@@ -55,11 +55,6 @@ public partial class GlobalScript : Node
         Player.Inventory ??= GD.Load<Inventory>("res://Resources/Inventory/PlayerInventory.tres");
     }
 
-    public override void _Process(double delta)
-    {
-        if (!InInventory) Player.Stats.Tick(delta);
-    }
-
     // Takes InventoryItems kept in an ItemSpawn resource and returns a list of required InventoryItems based on spawn chance of each.
     public List<InventoryItem> GenerateItemSpawn(ItemSpawn itemSpawn, int minItems, int maxItems)
     {
@@ -160,11 +155,7 @@ public partial class GlobalScript : Node
         }
         
         // Restore data from saveGame to GlobalScript
-        if (saveGame.Player != null)
-        {
-            Player = saveGame.Player;
-            Player.Stats.StatsChanged += Player.RecalculateWells;
-        }
+        if (saveGame.Player != null) Player = saveGame.Player;
         Day = saveGame.Day;
         isNight = saveGame.IsNight;
         PlayerTownPosition = saveGame.PlayerTownPosition;

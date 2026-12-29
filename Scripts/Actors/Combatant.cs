@@ -3,11 +3,30 @@ using Godot;
 [GlobalClass]
 public partial class Combatant : Resource
 {
-    [Export] public StatBlock Stats { get; set; } = new();
+    private StatBlock _stats;
+
+    // Subscribing here rather than in the constructor keeps the wells in sync
+    // when loading a save replaces the StatBlock.
+    [Export] public StatBlock Stats
+    {
+        get => _stats;
+        set
+        {
+            if (_stats != null) _stats.StatsChanged -= RecalculateWells;
+            _stats = value;
+            if (_stats != null) _stats.StatsChanged += RecalculateWells;
+        }
+    }
+
     [Export] public PointWell Health { get; set; } = new(1, 1);
     [Export] public PointWell Mana { get; set; } = new(1, 1);
 	[Export] public Inventory Inventory { get; set; }
     [Export] public EquipmentSet Equipment { get; set; } = new();
+
+    public Combatant()
+    {
+        Stats = new();
+    }
 
     public void RecalculateWells()
     {

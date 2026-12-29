@@ -9,6 +9,7 @@ public partial class CombatantComponent : Node
 
     [Export] public EnemyDefinition Definition { get; set; }   // null for the player
 	[Export] public bool TakesDebugDamage { get; set; } = false;
+	[Export] public bool Invulnerable { get; set; } = false;
 
     public Combatant Data { get; private set; }
 
@@ -34,7 +35,7 @@ public partial class CombatantComponent : Node
 
     public void TakeDamage(float amount)
 	{
-		if (!Data.IsAlive) return;
+		if (Invulnerable || !Data.IsAlive) return;
 
 		Data.Health.Reduce(amount);
 		EmitSignal(SignalName.Damaged, amount);

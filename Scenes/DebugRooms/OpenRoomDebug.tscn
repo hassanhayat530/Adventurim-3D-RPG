@@ -27,6 +27,9 @@
 [ext_resource type="Texture2D" uid="uid://dupxk3uixema6" path="res://addons/PSX Medieval Fantasy Pack/Medieval/Textures/Painting_1_Base_color.png" id="25_k8cgy"]
 [ext_resource type="PackedScene" uid="uid://f6kx848g5bco" path="res://addons/FPSController/FPSController.tscn" id="27_jbapy"]
 [ext_resource type="PackedScene" uid="uid://psc2akuj5lff" path="res://Scenes/Npcs/Hostile/WraithEnemy.tscn" id="27_uuan7"]
+[ext_resource type="Script" path="res://Scripts/DebugRoom.cs" id="90_dbgrm"]
+[ext_resource type="Resource" uid="uid://cr3xcoquap73f" path="res://Resources/PlayerClasses/Soldier.tres" id="91_dbgcl"]
+[ext_resource type="Resource" uid="uid://7rfismmurs7k" path="res://Resources/Inventory/Items/Weapons/Swords/IronSword.tres" id="92_dbgwp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jbapy"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -1580,9 +1583,13 @@ surface_material_override/0 = SubResource("StandardMaterial3D_jjlp7")
 
 [node name="CharacterBody3D" parent="." unique_id=1748321566 instance=ExtResource("27_jbapy")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -6.4302025)
-debug_mode = true
 lightOn = true
 
 [node name="WraithEnemyDebugDamage" parent="." unique_id=941078371 instance=ExtResource("27_uuan7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.145895, 4.727481)
 TakesDebugDamage = true
+
+[node name="DebugRoom" type="Node" parent="."]
+script = ExtResource("90_dbgrm")
+Class = ExtResource("91_dbgcl")
+Weapon = ExtResource("92_dbgwp")

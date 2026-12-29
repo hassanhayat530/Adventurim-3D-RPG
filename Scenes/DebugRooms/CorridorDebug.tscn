@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://cj4y2yav4lkys" path="res://addons/3D/PSX_Dungeon/Textures/TEX_Barrel_01.png" id="14_5qole"]
 [ext_resource type="Script" uid="uid://bqruxo7fserb6" path="res://Scripts/Scenario/ScenarioTrigger.cs" id="15_gcu4d"]
 [ext_resource type="Resource" uid="uid://fye5bmm8gxrd" path="res://Resources/ScenarioContexts/DungeonCorridor.tres" id="16_ju4hy"]
+[ext_resource type="Script" path="res://Scripts/DebugRoom.cs" id="90_dbgrm"]
+[ext_resource type="Resource" uid="uid://cr3xcoquap73f" path="res://Resources/PlayerClasses/Soldier.tres" id="91_dbgcl"]
+[ext_resource type="Resource" uid="uid://7rfismmurs7k" path="res://Resources/Inventory/Items/Weapons/Swords/IronSword.tres" id="92_dbgwp"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_tglje"]
 _surfaces = [{
@@ -245,7 +248,6 @@ metadata/_custom_type_script = "uid://cv88w2gvhtj6d"
 
 [node name="CharacterBody3D" parent="." unique_id=1748321566 instance=ExtResource("2_4jeep")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
-debug_mode = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1175468236]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -5.68248e-07, 0, 0)
@@ -454,3 +456,8 @@ _context = ExtResource("16_ju4hy")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=964934558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36732483, 0.018632174, -0.106414795)
 shape = SubResource("BoxShape3D_jlws2")
+
+[node name="DebugRoom" type="Node" parent="."]
+script = ExtResource("90_dbgrm")
+Class = ExtResource("91_dbgcl")
+Weapon = ExtResource("92_dbgwp")

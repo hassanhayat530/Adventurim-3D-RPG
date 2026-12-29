@@ -68,11 +68,12 @@ children = [SubResource("BTSequence_q3o01"), SubResource("BTSubtree_bllo5")]
 blackboard_plan = SubResource("BlackboardPlan_eu82t")
 root_task = SubResource("BTDynamicSelector_uimj3")
 
-[node name="WraithEnemy" unique_id=941078371 node_paths=PackedStringArray("_navigationAgent", "_repathTimer", "_btPlayer", "collider") instance=ExtResource("1_8vt75")]
+[node name="WraithEnemy" unique_id=941078371 node_paths=PackedStringArray("_navigationAgent", "_repathTimer", "_btPlayer", "collider", "_combComp") instance=ExtResource("1_8vt75")]
 _navigationAgent = NodePath("NavigationAgent3D")
 _repathTimer = NodePath("RepathTimer")
 _btPlayer = NodePath("BTPlayer")
 collider = NodePath("CollisionShape3D")
+_combComp = NodePath("CombatantComponent")
 TakesDebugDamage = true
 
 [node name="Senses" parent="." index="0" unique_id=2062401842 node_paths=PackedStringArray("_body", "_detectionArea", "_eyes")]

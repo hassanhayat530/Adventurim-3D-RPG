@@ -26,8 +26,8 @@
 [ext_resource type="Texture2D" uid="uid://csa4vnw3tgv1b" path="res://addons/PSX Medieval Fantasy Pack/Medieval/Medieval_Dracula_Assets_Painting_1_Base_color.png" id="24_tx5wo"]
 [ext_resource type="Texture2D" uid="uid://dupxk3uixema6" path="res://addons/PSX Medieval Fantasy Pack/Medieval/Textures/Painting_1_Base_color.png" id="25_k8cgy"]
 [ext_resource type="PackedScene" uid="uid://f6kx848g5bco" path="res://addons/FPSController/FPSController.tscn" id="27_jbapy"]
-[ext_resource type="PackedScene" uid="uid://psc2akuj5lff" path="res://Scenes/Npcs/Hostile/WraithEnemy.tscn" id="27_uuan7"]
-[ext_resource type="Script" path="res://Scripts/DebugRoom.cs" id="90_dbgrm"]
+[ext_resource type="PackedScene" uid="uid://bqae7g5gqvqlp" path="res://Scenes/Npcs/Hostile/SkeletonEnemy.tscn" id="27_t0t8h"]
+[ext_resource type="Script" uid="uid://2745hqbhlxuu" path="res://Scripts/DebugRoom.cs" id="90_dbgrm"]
 [ext_resource type="Resource" uid="uid://cr3xcoquap73f" path="res://Resources/PlayerClasses/Soldier.tres" id="91_dbgcl"]
 [ext_resource type="Resource" uid="uid://7rfismmurs7k" path="res://Resources/Inventory/Items/Weapons/Swords/IronSword.tres" id="92_dbgwp"]
 
@@ -1585,11 +1585,10 @@ surface_material_override/0 = SubResource("StandardMaterial3D_jjlp7")
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -6.4302025)
 lightOn = true
 
-[node name="WraithEnemyDebugDamage" parent="." unique_id=941078371 instance=ExtResource("27_uuan7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.145895, 4.727481)
-TakesDebugDamage = true
+[node name="SkeletonEnemy" parent="." unique_id=941078371 instance=ExtResource("27_t0t8h")]
+transform = Transform3D(-0.9998277, 0, -0.018563721, 0, 1, 0, 0.018563721, 0, -0.9998277, 0, -3.8740778, 4.390852)
 
-[node name="DebugRoom" type="Node" parent="."]
+[node name="DebugRoom" type="Node" parent="." unique_id=473990852]
 script = ExtResource("90_dbgrm")
 Class = ExtResource("91_dbgcl")
 Weapon = ExtResource("92_dbgwp")

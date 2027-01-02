@@ -1586,7 +1586,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -6.4302025)
 lightOn = true
 
 [node name="SkeletonEnemy" parent="." unique_id=941078371 instance=ExtResource("27_t0t8h")]
-transform = Transform3D(-0.9998277, 0, -0.018563721, 0, 1, 0, 0.018563721, 0, -0.9998277, 0, -3.8740778, 4.390852)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.4608798, 5.4972835)
 
 [node name="DebugRoom" type="Node" parent="." unique_id=473990852]
 script = ExtResource("90_dbgrm")

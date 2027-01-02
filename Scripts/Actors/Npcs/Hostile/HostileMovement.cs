@@ -134,6 +134,7 @@ public partial class HostileMovement : CharacterBody3D
         Stop();
         _btPlayer.Active = false;
         SetPhysicsProcess(false);
+        collider.Disabled = true;
 
         GlobalScript.Instance.Player.GainXP(_combComp.Definition.XPReward);
     }

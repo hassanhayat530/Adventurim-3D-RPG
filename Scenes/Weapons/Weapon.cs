@@ -5,6 +5,8 @@ public partial class Weapon : Node3D
     [Export] public AnimationPlayer animationPlayer { get; set; }
     [Export] public float Damage { get; set; } = 10f;
     [Export] public float SpeedScale = 1.3f;
+    [Export] public PackedScene HitVfx { get; set; }
+    [Export] public PackedScene SlashVfx { get; set; }
 
     private const float ChargeHoldTime = 0.3f;
     private const float StrikeTime = 0.42f;  // point in "Attack" where the blade is extended
@@ -14,6 +16,7 @@ public partial class Weapon : Node3D
     private const float StrikeYaw = 0.15f;   // radians, turns the blade in towards the crosshair
     private const float StrikePitch = -0.5f;  // radians, brings the blade down into the body
     private const float RetractSpeed = 8f;   // 1 / seconds to return to rest
+    private const float VfxDrop = 0.4f;      // metres below the contact point, which is level with the eyes
 
     private bool sheathed = true;
     private bool charging = false;   // button held, attack wind-up in progress
@@ -21,6 +24,7 @@ public partial class Weapon : Node3D
 
     private ShapeCast3D _attackCast;
     private HostileMovement _target;
+    private Vector3 _hitPoint;       // contact point, in the target's local space
     private float _reachScale = 1f;  // scale that puts the blade tip through the target, 1 when there is none
     private float _reach;            // 0 = at rest, 1 = fully extended
     private bool _struck;
@@ -128,7 +132,13 @@ public partial class Weapon : Node3D
     {
         _attackCast.ForceShapecastUpdate();
         for (int i = 0; i < _attackCast.GetCollisionCount(); i++)
-            if (_attackCast.GetCollider(i) is HostileMovement enemy) return enemy;
+        {
+            if (_attackCast.GetCollider(i) is HostileMovement enemy)
+            {
+                _hitPoint = enemy.ToLocal(_attackCast.GetCollisionPoint(i));
+                return enemy;
+            }
+        }
         return null;
     }
 
@@ -137,7 +147,25 @@ public partial class Weapon : Node3D
         if (_struck) return;
         _struck = true;
 
-        if (IsInstanceValid(_target))
-            _target.GetNode<CombatantComponent>("CombatantComponent").TakeDamage(Damage);
+        if (!IsInstanceValid(_target)) return;
+
+        SpawnVfx(HitVfx);
+        SpawnVfx(SlashVfx);
+        _target.GetNode<CombatantComponent>("CombatantComponent").TakeDamage(Damage);
+    }
+
+    private void SpawnVfx(PackedScene vfxScene)
+    {
+        if (vfxScene == null)
+        {
+            GD.PushWarning($"{Name}: a hit or slash vfx scene is not assigned, so it isn't spawned");
+            return;
+        } 
+
+        // Plays and frees itself, see OneShotVfx
+        var vfx = vfxScene.Instantiate<Node3D>();
+        _target.AddChild(vfx);
+        vfx.GlobalPosition = _target.ToGlobal(_hitPoint) + Vector3.Down * VfxDrop;
+        vfx.LookAt(GlobalPosition);   // -Z towards the camera, so sparks fly off the body
     }
 }
